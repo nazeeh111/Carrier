@@ -68,6 +68,9 @@ def tuning_results(folder, names=RATES):
 def predict(profile, tuning):
     model, probes = calibration()
     links = []
+    adam_steps = tuning["adamw"]["selected"]["first"]
+    adam_time = (model.full + 30) * adam_steps + model.validate * (1 + adam_steps // CHECK_EVERY)
+
     dev_steps = tuning["dense"]["selected"]["first"]
     single_steps = tuning["single"]["selected"]["first"]
     if not single_steps or not dev_steps:
@@ -81,6 +84,7 @@ def predict(profile, tuning):
         unsplit = choose(profile, link, model, split=False)
         base = model.full * single_steps + model.validate * (1 + single_steps // CHECK_EVERY)
         dollars = link.cost(base, 0, 1)
+        serial_time = 2 * model.half * dev_steps + model.validate * (1 + dev_steps // CHECK_EVERY)
         records = {}
         for objective, s in (
             ("time", fastest),
@@ -98,6 +102,14 @@ def predict(profile, tuning):
                 "cheaper": bool(bill < dollars),
                 "speedup": base / elapsed,
                 "cost_ratio": bill / dollars,
+                "vs_adamw": {
+                    "speedup": adam_time / elapsed,
+                    "cost_ratio": bill / link.cost(adam_time, 0, 1),
+                },
+                "vs_serial": {
+                    "speedup": serial_time / elapsed,
+                    "cost_ratio": bill / link.cost(serial_time, 0, 1),
+                },
             }
         links.append({"link": asdict(link), "one_us": base, "one_usd": dollars, "options": records})
     return {
@@ -127,6 +139,7 @@ def sources():
                 *ROOT.glob("bench/*.py"),
                 ROOT / "artifacts/profile.json",
                 ROOT / "artifacts/calibration.npz",
+                *ROOT.glob("results/dev/*.json"),
             ]
         )
         if p.name not in ("report.py", "verify.py", "explorer.py", "analysis.py")

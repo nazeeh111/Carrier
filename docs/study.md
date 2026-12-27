@@ -49,3 +49,7 @@ python -m bench.score work/new-study
 ```
 
 The tuning command validates and reuses existing development records. The freeze writes a new file with the assumptions, rates, plans, input hashes and predictions. The execute command verifies that seal before training. It reads back completed curves on resume. Simulated per-seed outcomes include all misses, payload and framed bytes and exposed communication. The benchmark intentionally shares the generated model trajectories across links. Link replay cannot change synchronous semantics or the specified delay in local steps. A held-out link here tests model transfer **inside a simulation family**. Neither link count nor number of training seeds establishes real-world generalization.
+
+## Scoring decisions
+
+For each link compare the time-optimal schedule to one full-batch sign worker for elapsed time and the bill-optimal schedule for cost. Also score both against one-device AdamW and the serial two-shard control. Use the median of paired ratios over seeds that hit on both sides, report the number of pairs and flag missing targets. A tie counts as no improvement. The forecast charges 30 extra µs per step for full-batch AdamW and twice the half-batch compute prior for the serial control. Distinguish the frozen point estimate from any later sensitivity analysis.

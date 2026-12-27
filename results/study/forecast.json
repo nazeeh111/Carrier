@@ -1,0 +1,3520 @@
+{
+  "schema": 1,
+  "kind": "prospective simulation",
+  "reference": "single",
+  "target": 2.85,
+  "secondary": 2.65,
+  "cap": 200,
+  "seeds": [
+    107,
+    211,
+    307
+  ],
+  "every": 10,
+  "config": {
+    "width": 64,
+    "heads": 4,
+    "depth": 2,
+    "seq": 64,
+    "local_batch": 4,
+    "validation_sequences": 128,
+    "vocab": 65
+  },
+  "data": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+  "tuning": {
+    "dense": {
+      "grid": [
+        {
+          "lr": 0.001,
+          "first": 100,
+          "last": 2.7702715694904327
+        },
+        {
+          "lr": 0.002,
+          "first": null,
+          "last": 2.959549516439438
+        },
+        {
+          "lr": 0.004,
+          "first": null,
+          "last": 3.0601002275943756
+        }
+      ],
+      "selected": {
+        "lr": 0.001,
+        "first": 100,
+        "last": 2.7702715694904327
+      }
+    },
+    "single": {
+      "grid": [
+        {
+          "lr": 0.001,
+          "first": 100,
+          "last": 2.7711657285690308
+        },
+        {
+          "lr": 0.002,
+          "first": null,
+          "last": 2.959571063518524
+        },
+        {
+          "lr": 0.004,
+          "first": null,
+          "last": 3.05645090341568
+        }
+      ],
+      "selected": {
+        "lr": 0.001,
+        "first": 100,
+        "last": 2.7711657285690308
+      }
+    },
+    "vote": {
+      "grid": [
+        {
+          "lr": 0.001,
+          "first": null,
+          "last": 3.2733720242977142
+        },
+        {
+          "lr": 0.002,
+          "first": 50,
+          "last": 2.5877262353897095
+        },
+        {
+          "lr": 0.004,
+          "first": null,
+          "last": 3.037784844636917
+        }
+      ],
+      "selected": {
+        "lr": 0.002,
+        "first": 50,
+        "last": 2.5877262353897095
+      }
+    },
+    "adamw": {
+      "grid": [
+        {
+          "lr": 0.0015,
+          "first": 50,
+          "last": 2.5814357697963715
+        },
+        {
+          "lr": 0.003,
+          "first": 80,
+          "last": 2.659998655319214
+        },
+        {
+          "lr": 0.006,
+          "first": 60,
+          "last": 2.673596441745758
+        }
+      ],
+      "selected": {
+        "lr": 0.0015,
+        "first": 50,
+        "last": 2.5814357697963715
+      }
+    },
+    "stream": {
+      "grid": [
+        {
+          "lr": 0.0015,
+          "first": 50,
+          "last": 2.5932259261608124
+        },
+        {
+          "lr": 0.003,
+          "first": 60,
+          "last": 2.677254766225815
+        },
+        {
+          "lr": 0.006,
+          "first": 110,
+          "last": 2.8026117384433746
+        }
+      ],
+      "selected": {
+        "lr": 0.0015,
+        "first": 50,
+        "last": 2.5932259261608124
+      }
+    },
+    "ef": {
+      "grid": [
+        {
+          "lr": 0.1,
+          "first": 80,
+          "last": 2.6841791570186615
+        },
+        {
+          "lr": 0.35,
+          "first": 40,
+          "last": 2.573408603668213
+        },
+        {
+          "lr": 1.0,
+          "first": null,
+          "last": 3.349378615617752
+        }
+      ],
+      "selected": {
+        "lr": 0.35,
+        "first": 40,
+        "last": 2.573408603668213
+      }
+    }
+  },
+  "model": {
+    "intercept": 2.5649764310573597,
+    "delay": 1.02753582490345,
+    "serialization": 1.2037451558998062,
+    "launch": 3.0,
+    "half": 970.0,
+    "full": 1610.0,
+    "validate": 5000.0
+  },
+  "calibration": [
+    [
+      "probe-edge",
+      33,
+      900,
+      0.7542857142857143,
+      891.9105019240751
+    ],
+    [
+      "probe-edge",
+      512,
+      900,
+      11.702857142857145,
+      907.872694014942
+    ],
+    [
+      "probe-edge",
+      4096,
+      900,
+      93.62285714285716,
+      1013.7396992749585
+    ],
+    [
+      "probe-edge",
+      16384,
+      900,
+      374.4914285714286,
+      1354.213561498537
+    ],
+    [
+      "probe-edge",
+      65536,
+      900,
+      1497.9657142857145,
+      2734.6508725272815
+    ],
+    [
+      "probe-edge",
+      256000,
+      900,
+      5851.428571428572,
+      8100.826845995162
+    ],
+    [
+      "probe-edge",
+      448000,
+      900,
+      10240.0,
+      13504.729092397181
+    ],
+    [
+      "probe-rack",
+      33,
+      12,
+      0.0176,
+      15.41943916870737
+    ],
+    [
+      "probe-rack",
+      512,
+      12,
+      0.2730666666666667,
+      15.641727842178625
+    ],
+    [
+      "probe-rack",
+      4096,
+      12,
+      2.1845333333333334,
+      17.934683438158928
+    ],
+    [
+      "probe-rack",
+      16384,
+      12,
+      8.738133333333334,
+      25.586538410904126
+    ],
+    [
+      "probe-rack",
+      65536,
+      12,
+      34.952533333333335,
+      57.468369067968496
+    ],
+    [
+      "probe-rack",
+      256000,
+      12,
+      136.53333333333333,
+      178.7360414746794
+    ],
+    [
+      "probe-rack",
+      448000,
+      12,
+      238.93333333333334,
+      300.94239147882746
+    ],
+    [
+      "probe-fabric",
+      33,
+      2.4,
+      0.00165,
+      4.995420583455112
+    ],
+    [
+      "probe-fabric",
+      512,
+      2.4,
+      0.0256,
+      5.1596502974887635
+    ],
+    [
+      "probe-fabric",
+      4096,
+      2.4,
+      0.2048,
+      5.1231588293116355
+    ],
+    [
+      "probe-fabric",
+      16384,
+      2.4,
+      0.8192,
+      6.152076855129558
+    ],
+    [
+      "probe-fabric",
+      65536,
+      2.4,
+      3.2768,
+      8.873538760045479
+    ],
+    [
+      "probe-fabric",
+      256000,
+      2.4,
+      12.8,
+      19.09747495965192
+    ],
+    [
+      "probe-fabric",
+      448000,
+      2.4,
+      22.4,
+      29.901070629668972
+    ],
+    [
+      "probe-campus",
+      33,
+      65,
+      0.07542857142857143,
+      73.00096742510196
+    ],
+    [
+      "probe-campus",
+      512,
+      65,
+      1.1702857142857144,
+      73.99237957337749
+    ],
+    [
+      "probe-campus",
+      4096,
+      65,
+      9.362285714285715,
+      83.88415534037453
+    ],
+    [
+      "probe-campus",
+      16384,
+      65,
+      37.44914285714286,
+      120.27107873831642
+    ],
+    [
+      "probe-campus",
+      65536,
+      65,
+      149.79657142857144,
+      258.4098897044074
+    ],
+    [
+      "probe-campus",
+      256000,
+      65,
+      585.1428571428571,
+      798.9357253282136
+    ],
+    [
+      "probe-campus",
+      448000,
+      65,
+      1024.0,
+      1343.5586752008726
+    ],
+    [
+      "probe-regional",
+      33,
+      440,
+      0.011000000000000001,
+      447.5314726809812
+    ],
+    [
+      "probe-regional",
+      512,
+      440,
+      0.17066666666666666,
+      448.40220031566423
+    ],
+    [
+      "probe-regional",
+      4096,
+      440,
+      1.3653333333333333,
+      451.743154850871
+    ],
+    [
+      "probe-regional",
+      16384,
+      440,
+      5.461333333333333,
+      455.2364554810804
+    ],
+    [
+      "probe-regional",
+      65536,
+      440,
+      21.845333333333333,
+      475.73344599572783
+    ],
+    [
+      "probe-regional",
+      256000,
+      440,
+      85.33333333333333,
+      548.2018985386284
+    ],
+    [
+      "probe-regional",
+      448000,
+      440,
+      149.33333333333334,
+      622.8575724098723
+    ]
+  ],
+  "links": [
+    {
+      "link": {
+        "name": "fabric400",
+        "gbps": 400,
+        "latency_us": 0.9,
+        "first_hour": 1.0,
+        "second_hour": 1.0,
+        "egress_gb": 0.0
+      },
+      "one_us": 216000.0,
+      "one_usd": 6e-05,
+      "options": {
+        "time": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "tree-1-1-1-1-1-1",
+                "duration_us": 122.96131869328406,
+                "payload": 2864
+              },
+              {
+                "lo": 1,
+                "hi": 2,
+                "start": 57984,
+                "end": 107712,
+                "ready": 0.87862,
+                "name": "tree-1-1-2-2",
+                "duration_us": 108.41240888700149,
+                "payload": 33935.666666666664
+              },
+              {
+                "lo": 2,
+                "hi": 4,
+                "start": 0,
+                "end": 57984,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 26.782708548319373,
+                "payload": 463938
+              }
+            ],
+            "finish": 996.7827085483194,
+            "payload": 500737.6666666667
+          },
+          "us": 154678.27085483194,
+          "usd": 8.593237269712886e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.396446952802566,
+          "cost_ratio": 1.4322062116188143,
+          "vs_adamw": {
+            "speedup": 0.7240836051568861,
+            "cost_ratio": 2.7621119795505704
+          },
+          "vs_serial": {
+            "speedup": 1.6097930150362914,
+            "cost_ratio": 1.2423957498380076
+          }
+        },
+        "money": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "tree-1-1-1-1-1-1",
+                "duration_us": 122.96131869328406,
+                "payload": 2864
+              },
+              {
+                "lo": 1,
+                "hi": 2,
+                "start": 57984,
+                "end": 107712,
+                "ready": 0.87862,
+                "name": "tree-1-1-2-2",
+                "duration_us": 108.41240888700149,
+                "payload": 33935.666666666664
+              },
+              {
+                "lo": 2,
+                "hi": 4,
+                "start": 0,
+                "end": 57984,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 26.782708548319373,
+                "payload": 463938
+              }
+            ],
+            "finish": 996.7827085483194,
+            "payload": 500737.6666666667
+          },
+          "us": 154678.27085483194,
+          "usd": 8.593237269712886e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.396446952802566,
+          "cost_ratio": 1.4322062116188143,
+          "vs_adamw": {
+            "speedup": 0.7240836051568861,
+            "cost_ratio": 2.7621119795505704
+          },
+          "vs_serial": {
+            "speedup": 1.6097930150362914,
+            "cost_ratio": 1.2423957498380076
+          }
+        },
+        "dense_dp": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 2,
+                "start": 57984,
+                "end": 112000,
+                "ready": 0.87862,
+                "name": "dense",
+                "duration_us": 26.043471686030543,
+                "payload": 432194
+              },
+              {
+                "lo": 2,
+                "hi": 4,
+                "start": 0,
+                "end": 57984,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 26.782708548319373,
+                "payload": 463938
+              }
+            ],
+            "finish": 996.7827085483194,
+            "payload": 896132
+          },
+          "us": 154678.27085483194,
+          "usd": 8.593237269712886e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.396446952802566,
+          "cost_ratio": 1.4322062116188143,
+          "vs_adamw": {
+            "speedup": 0.7240836051568861,
+            "cost_ratio": 2.7621119795505704
+          },
+          "vs_serial": {
+            "speedup": 1.6097930150362914,
+            "cost_ratio": 1.2423957498380076
+          }
+        },
+        "fused": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 36.84586841560609,
+                "payload": 896066
+              }
+            ],
+            "finish": 1006.8458684156061,
+            "payload": 896066
+          },
+          "us": 155684.5868415606,
+          "usd": 8.649143713420033e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.3874205814594998,
+          "cost_ratio": 1.4415239522366723,
+          "vs_adamw": {
+            "speedup": 0.7194032644604813,
+            "cost_ratio": 2.7800819078850108
+          },
+          "vs_serial": {
+            "speedup": 1.5993876147380344,
+            "cost_ratio": 1.2504786091691615
+          }
+        }
+      }
+    },
+    {
+      "link": {
+        "name": "fabric100",
+        "gbps": 100,
+        "latency_us": 4,
+        "first_hour": 1,
+        "second_hour": 0.32,
+        "egress_gb": 0.0
+      },
+      "one_us": 216000.0,
+      "one_usd": 6e-05,
+      "options": {
+        "time": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "tree-1-1-1-1-1-1",
+                "duration_us": 151.7330301042399,
+                "payload": 2864
+              },
+              {
+                "lo": 1,
+                "hi": 2,
+                "start": 57984,
+                "end": 107712,
+                "ready": 0.87862,
+                "name": "tree-1-2-2",
+                "duration_us": 111.99010460846932,
+                "payload": 39138.75
+              },
+              {
+                "lo": 2,
+                "hi": 4,
+                "start": 0,
+                "end": 57984,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 49.907324266856094,
+                "payload": 463938
+              }
+            ],
+            "finish": 1019.9073242668561,
+            "payload": 505940.75
+          },
+          "us": 156990.73242668563,
+          "usd": 5.75632685564514e-05,
+          "faster": true,
+          "cheaper": true,
+          "speedup": 1.3758773951887355,
+          "cost_ratio": 0.95938780927419,
+          "vs_adamw": {
+            "speedup": 0.7134179086163814,
+            "cost_ratio": 1.850247917885938
+          },
+          "vs_serial": {
+            "speedup": 1.586080886120348,
+            "cost_ratio": 0.8322400273221889
+          }
+        },
+        "money": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "tree-1-1-1-1-1-1",
+                "duration_us": 151.7330301042399,
+                "payload": 2864
+              },
+              {
+                "lo": 1,
+                "hi": 2,
+                "start": 57984,
+                "end": 107712,
+                "ready": 0.87862,
+                "name": "tree-1-2-2",
+                "duration_us": 111.99010460846932,
+                "payload": 39138.75
+              },
+              {
+                "lo": 2,
+                "hi": 4,
+                "start": 0,
+                "end": 57984,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 49.907324266856094,
+                "payload": 463938
+              }
+            ],
+            "finish": 1019.9073242668561,
+            "payload": 505940.75
+          },
+          "us": 156990.73242668563,
+          "usd": 5.75632685564514e-05,
+          "faster": true,
+          "cheaper": true,
+          "speedup": 1.3758773951887355,
+          "cost_ratio": 0.95938780927419,
+          "vs_adamw": {
+            "speedup": 0.7134179086163814,
+            "cost_ratio": 1.850247917885938
+          },
+          "vs_serial": {
+            "speedup": 1.586080886120348,
+            "cost_ratio": 0.8322400273221889
+          }
+        },
+        "dense_dp": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 2,
+                "start": 57984,
+                "end": 112000,
+                "ready": 0.87862,
+                "name": "dense",
+                "duration_us": 48.021736817700756,
+                "payload": 432194
+              },
+              {
+                "lo": 2,
+                "hi": 4,
+                "start": 0,
+                "end": 57984,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 49.907324266856094,
+                "payload": 463938
+              }
+            ],
+            "finish": 1019.9073242668561,
+            "payload": 896132
+          },
+          "us": 156990.73242668563,
+          "usd": 5.75632685564514e-05,
+          "faster": true,
+          "cheaper": true,
+          "speedup": 1.3758773951887355,
+          "cost_ratio": 0.95938780927419,
+          "vs_adamw": {
+            "speedup": 0.7134179086163814,
+            "cost_ratio": 1.850247917885938
+          },
+          "vs_serial": {
+            "speedup": 1.586080886120348,
+            "cost_ratio": 0.8322400273221889
+          }
+        },
+        "fused": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 75.57564373600295,
+                "payload": 896066
+              }
+            ],
+            "finish": 1045.575643736003,
+            "payload": 896066
+          },
+          "us": 159557.5643736003,
+          "usd": 5.8504440270320114e-05,
+          "faster": true,
+          "cheaper": true,
+          "speedup": 1.3537434019376295,
+          "cost_ratio": 0.9750740045053352,
+          "vs_adamw": {
+            "speedup": 0.7019410232269191,
+            "cost_ratio": 1.880499865831718
+          },
+          "vs_serial": {
+            "speedup": 1.5605653105669897,
+            "cost_ratio": 0.8458473292094475
+          }
+        }
+      }
+    },
+    {
+      "link": {
+        "name": "rack50",
+        "gbps": 50,
+        "latency_us": 8,
+        "first_hour": 1.0,
+        "second_hour": 1.0,
+        "egress_gb": 0.0
+      },
+      "one_us": 216000.0,
+      "one_usd": 6e-05,
+      "options": {
+        "time": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "tree-1-1-1-1-1-1",
+                "duration_us": 188.86226899563022,
+                "payload": 2864
+              },
+              {
+                "lo": 1,
+                "hi": 2,
+                "start": 57984,
+                "end": 107712,
+                "ready": 0.87862,
+                "name": "tree-2-2",
+                "duration_us": 115.50598664896833,
+                "payload": 54367.333333333336
+              },
+              {
+                "lo": 2,
+                "hi": 4,
+                "start": 0,
+                "end": 57984,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 80.46613567159747,
+                "payload": 463938
+              }
+            ],
+            "finish": 1050.4661356715974,
+            "payload": 521169.3333333333
+          },
+          "us": 160046.61356715974,
+          "usd": 8.891478531508875e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.349606812576267,
+          "cost_ratio": 1.4819130885848124,
+          "vs_adamw": {
+            "speedup": 0.6997961250395459,
+            "cost_ratio": 2.85797524227071
+          },
+          "vs_serial": {
+            "speedup": 1.5557967422754189,
+            "cost_ratio": 1.2855149684109217
+          }
+        },
+        "money": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "tree-1-1-1-1-1-1",
+                "duration_us": 188.86226899563022,
+                "payload": 2864
+              },
+              {
+                "lo": 1,
+                "hi": 2,
+                "start": 57984,
+                "end": 107712,
+                "ready": 0.87862,
+                "name": "tree-2-2",
+                "duration_us": 115.50598664896833,
+                "payload": 54367.333333333336
+              },
+              {
+                "lo": 2,
+                "hi": 4,
+                "start": 0,
+                "end": 57984,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 80.46613567159747,
+                "payload": 463938
+              }
+            ],
+            "finish": 1050.4661356715974,
+            "payload": 521169.3333333333
+          },
+          "us": 160046.61356715974,
+          "usd": 8.891478531508875e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.349606812576267,
+          "cost_ratio": 1.4819130885848124,
+          "vs_adamw": {
+            "speedup": 0.6997961250395459,
+            "cost_ratio": 2.85797524227071
+          },
+          "vs_serial": {
+            "speedup": 1.5557967422754189,
+            "cost_ratio": 1.2855149684109217
+          }
+        },
+        "dense_dp": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 2,
+                "start": 57984,
+                "end": 112000,
+                "ready": 0.87862,
+                "name": "dense",
+                "duration_us": 77.05208077328679,
+                "payload": 432194
+              },
+              {
+                "lo": 2,
+                "hi": 4,
+                "start": 0,
+                "end": 57984,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 80.46613567159747,
+                "payload": 463938
+              }
+            ],
+            "finish": 1050.4661356715974,
+            "payload": 896132
+          },
+          "us": 160046.61356715974,
+          "usd": 8.891478531508875e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.349606812576267,
+          "cost_ratio": 1.4819130885848124,
+          "vs_adamw": {
+            "speedup": 0.6997961250395459,
+            "cost_ratio": 2.85797524227071
+          },
+          "vs_serial": {
+            "speedup": 1.5557967422754189,
+            "cost_ratio": 1.2855149684109217
+          }
+        },
+        "fused": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "owner",
+                "duration_us": 115.26148257209954,
+                "payload": 470466
+              }
+            ],
+            "finish": 1085.2614825720996,
+            "payload": 470466
+          },
+          "us": 163526.14825720998,
+          "usd": 9.084786014289443e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.320889669952074,
+          "cost_ratio": 1.5141310023815737,
+          "vs_adamw": {
+            "speedup": 0.6849057547899643,
+            "cost_ratio": 2.920109790307321
+          },
+          "vs_serial": {
+            "speedup": 1.5226922584169742,
+            "cost_ratio": 1.313463038210522
+          }
+        }
+      }
+    },
+    {
+      "link": {
+        "name": "rack25",
+        "gbps": 25,
+        "latency_us": 16,
+        "first_hour": 1,
+        "second_hour": 0.32,
+        "egress_gb": 0.0
+      },
+      "one_us": 216000.0,
+      "one_usd": 6e-05,
+      "options": {
+        "time": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "tree-1-1-1-1-1-1",
+                "duration_us": 263.1207467784109,
+                "payload": 2864
+              },
+              {
+                "lo": 1,
+                "hi": 2,
+                "start": 57984,
+                "end": 107712,
+                "ready": 0.87862,
+                "name": "owner",
+                "duration_us": 123.95764936073145,
+                "payload": 208924
+              },
+              {
+                "lo": 2,
+                "hi": 4,
+                "start": 0,
+                "end": 57984,
+                "ready": 1.0,
+                "name": "owner",
+                "duration_us": 132.08102008488854,
+                "payload": 243600
+              }
+            ],
+            "finish": 1108.30006944562,
+            "payload": 455388
+          },
+          "us": 165830.00694456202,
+          "usd": 6.0804335879672744e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.3025386899501856,
+          "cost_ratio": 1.0134055979945458,
+          "vs_adamw": {
+            "speedup": 0.6753904318260222,
+            "cost_ratio": 1.954425081846624
+          },
+          "vs_serial": {
+            "speedup": 1.5015376564703529,
+            "cost_ratio": 0.8790988319952686
+          }
+        },
+        "money": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "tree-1-1-1-1-1-1",
+                "duration_us": 263.1207467784109,
+                "payload": 2864
+              },
+              {
+                "lo": 1,
+                "hi": 2,
+                "start": 57984,
+                "end": 107712,
+                "ready": 0.87862,
+                "name": "owner",
+                "duration_us": 123.95764936073145,
+                "payload": 208924
+              },
+              {
+                "lo": 2,
+                "hi": 4,
+                "start": 0,
+                "end": 57984,
+                "ready": 1.0,
+                "name": "owner",
+                "duration_us": 132.08102008488854,
+                "payload": 243600
+              }
+            ],
+            "finish": 1108.30006944562,
+            "payload": 455388
+          },
+          "us": 165830.00694456202,
+          "usd": 6.0804335879672744e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.3025386899501856,
+          "cost_ratio": 1.0134055979945458,
+          "vs_adamw": {
+            "speedup": 0.6753904318260222,
+            "cost_ratio": 1.954425081846624
+          },
+          "vs_serial": {
+            "speedup": 1.5015376564703529,
+            "cost_ratio": 0.8790988319952686
+          }
+        },
+        "dense_dp": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "dense",
+                "duration_us": 54.016654620349335,
+                "payload": 34370
+              },
+              {
+                "lo": 1,
+                "hi": 2,
+                "start": 57984,
+                "end": 107712,
+                "ready": 0.87862,
+                "name": "dense",
+                "duration_us": 128.11992487198094,
+                "payload": 397890
+              },
+              {
+                "lo": 2,
+                "hi": 4,
+                "start": 0,
+                "end": 57984,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 141.5837584810802,
+                "payload": 463938
+              }
+            ],
+            "finish": 1121.9650833530611,
+            "payload": 896198
+          },
+          "us": 167196.5083353061,
+          "usd": 6.130538638961224e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.2918930075191546,
+          "cost_ratio": 1.0217564398268706,
+          "vs_adamw": {
+            "speedup": 0.6698704483432654,
+            "cost_ratio": 1.9705302768089648
+          },
+          "vs_serial": {
+            "speedup": 1.4892655503345809,
+            "cost_ratio": 0.88634293575343
+          }
+        },
+        "fused": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "tree-4",
+                "duration_us": 166.35168710387794,
+                "payload": 160649.5
+              }
+            ],
+            "finish": 1136.351687103878,
+            "payload": 160649.5
+          },
+          "us": 168635.1687103878,
+          "usd": 6.183289519380887e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.2808716097112343,
+          "cost_ratio": 1.0305482532301478,
+          "vs_adamw": {
+            "speedup": 0.6641556494798992,
+            "cost_ratio": 1.9874859169438566
+          },
+          "vs_serial": {
+            "speedup": 1.4765603278615618,
+            "cost_ratio": 0.8939695690671162
+          }
+        }
+      }
+    },
+    {
+      "link": {
+        "name": "campus10",
+        "gbps": 10,
+        "latency_us": 25,
+        "first_hour": 1.0,
+        "second_hour": 1.0,
+        "egress_gb": 0.0
+      },
+      "one_us": 216000.0,
+      "one_usd": 6e-05,
+      "options": {
+        "time": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "tree-1-1-1-1-1-1",
+                "duration_us": 347.178843764787,
+                "payload": 2864
+              },
+              {
+                "lo": 1,
+                "hi": 4,
+                "start": 0,
+                "end": 107712,
+                "ready": 1.0,
+                "name": "tree-4",
+                "duration_us": 245.61362980489525,
+                "payload": 154392
+              }
+            ],
+            "finish": 1215.6136298048953,
+            "payload": 157256
+          },
+          "us": 176561.36298048953,
+          "usd": 9.808964610027196e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.223370710067913,
+          "cost_ratio": 1.6348274350045326,
+          "vs_adamw": {
+            "speedup": 0.6343403681833623,
+            "cost_ratio": 3.152881481794456
+          },
+          "vs_serial": {
+            "speedup": 1.4102745685505107,
+            "cost_ratio": 1.418163558076221
+          }
+        },
+        "money": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "tree-1-1-1-1-1-1",
+                "duration_us": 347.178843764787,
+                "payload": 2864
+              },
+              {
+                "lo": 1,
+                "hi": 4,
+                "start": 0,
+                "end": 107712,
+                "ready": 1.0,
+                "name": "tree-4",
+                "duration_us": 245.61362980489525,
+                "payload": 154392
+              }
+            ],
+            "finish": 1215.6136298048953,
+            "payload": 157256
+          },
+          "us": 176561.36298048953,
+          "usd": 9.808964610027196e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.223370710067913,
+          "cost_ratio": 1.6348274350045326,
+          "vs_adamw": {
+            "speedup": 0.6343403681833623,
+            "cost_ratio": 3.152881481794456
+          },
+          "vs_serial": {
+            "speedup": 1.4102745685505107,
+            "cost_ratio": 1.418163558076221
+          }
+        },
+        "dense_dp": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "dense",
+                "duration_us": 82.44175251059775,
+                "payload": 34370
+              },
+              {
+                "lo": 1,
+                "hi": 2,
+                "start": 57984,
+                "end": 107712,
+                "ready": 0.87862,
+                "name": "dense",
+                "duration_us": 261.56552813967676,
+                "payload": 397890
+              },
+              {
+                "lo": 2,
+                "hi": 4,
+                "start": 0,
+                "end": 57984,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 294.11055216242494,
+                "payload": 463938
+              }
+            ],
+            "finish": 1407.9374803021017,
+            "payload": 896198
+          },
+          "us": 195793.74803021018,
+          "usd": 0.00010877430446122788,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.1032017220829344,
+          "cost_ratio": 1.8129050743537978,
+          "vs_adamw": {
+            "speedup": 0.5720305225615215,
+            "cost_ratio": 3.496316929110896
+          },
+          "vs_serial": {
+            "speedup": 1.2717464296233827,
+            "cost_ratio": 1.5726405464273912
+          }
+        },
+        "fused": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "tree-4",
+                "duration_us": 249.75510467914367,
+                "payload": 160649.5
+              }
+            ],
+            "finish": 1219.7551046791436,
+            "payload": 160649.5
+          },
+          "us": 176975.51046791437,
+          "usd": 9.83197280377302e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.2205078512213743,
+          "cost_ratio": 1.63866213396217,
+          "vs_adamw": {
+            "speedup": 0.6328559228555274,
+            "cost_ratio": 3.160276972641328
+          },
+          "vs_serial": {
+            "speedup": 1.4069743284913065,
+            "cost_ratio": 1.421490043918991
+          }
+        }
+      }
+    },
+    {
+      "link": {
+        "name": "campus5",
+        "gbps": 5,
+        "latency_us": 40,
+        "first_hour": 1,
+        "second_hour": 0.18,
+        "egress_gb": 0.0
+      },
+      "one_us": 216000.0,
+      "one_usd": 6e-05,
+      "options": {
+        "time": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "tree-1-1-2-2",
+                "duration_us": 375.8795251874967,
+                "payload": 2958.6666666666665
+              },
+              {
+                "lo": 1,
+                "hi": 4,
+                "start": 0,
+                "end": 107712,
+                "ready": 1.0,
+                "name": "tree-4",
+                "duration_us": 381.60611088942306,
+                "payload": 154392
+              }
+            ],
+            "finish": 1351.606110889423,
+            "payload": 157350.66666666666
+          },
+          "us": 190160.6110889423,
+          "usd": 6.233042252359776e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.1358819198312948,
+          "cost_ratio": 1.038840375393296,
+          "vs_adamw": {
+            "speedup": 0.5889758102828936,
+            "cost_ratio": 2.003477866829928
+          },
+          "vs_serial": {
+            "speedup": 1.309419435361076,
+            "cost_ratio": 0.9011627352809315
+          }
+        },
+        "money": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "tree-1-1-2-2",
+                "duration_us": 375.8795251874967,
+                "payload": 2958.6666666666665
+              },
+              {
+                "lo": 1,
+                "hi": 4,
+                "start": 0,
+                "end": 107712,
+                "ready": 1.0,
+                "name": "tree-4",
+                "duration_us": 381.60611088942306,
+                "payload": 154392
+              }
+            ],
+            "finish": 1351.606110889423,
+            "payload": 157350.66666666666
+          },
+          "us": 190160.6110889423,
+          "usd": 6.233042252359776e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.1358819198312948,
+          "cost_ratio": 1.038840375393296,
+          "vs_adamw": {
+            "speedup": 0.5889758102828936,
+            "cost_ratio": 2.003477866829928
+          },
+          "vs_serial": {
+            "speedup": 1.309419435361076,
+            "cost_ratio": 0.9011627352809315
+          }
+        },
+        "dense_dp": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "dense",
+                "duration_us": 129.81691566101182,
+                "payload": 34370
+              },
+              {
+                "lo": 1,
+                "hi": 2,
+                "start": 57984,
+                "end": 107712,
+                "ready": 0.87862,
+                "name": "dense",
+                "duration_us": 483.9748669191698,
+                "payload": 397890
+              },
+              {
+                "lo": 2,
+                "hi": 4,
+                "start": 0,
+                "end": 57984,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 548.3218749646662,
+                "payload": 463938
+              }
+            ],
+            "finish": 1884.558141883836,
+            "payload": 896198
+          },
+          "us": 243455.8141883836,
+          "usd": 7.979940576174796e-05,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.8872246519151168,
+          "cost_ratio": 1.3299900960291327,
+          "vs_adamw": {
+            "speedup": 0.46004241210413466,
+            "cost_ratio": 2.564980899484756
+          },
+          "vs_serial": {
+            "speedup": 1.0227728626243708,
+            "cost_ratio": 1.1537263483626212
+          }
+        },
+        "fused": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "tree-4",
+                "duration_us": 388.7608006379199,
+                "payload": 160649.5
+              }
+            ],
+            "finish": 1358.7608006379198,
+            "payload": 160649.5
+          },
+          "us": 190876.08006379197,
+          "usd": 6.256493735424292e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.1316242450484704,
+          "cost_ratio": 1.0427489559040486,
+          "vs_adamw": {
+            "speedup": 0.5867681270621699,
+            "cost_ratio": 2.0110158435292367
+          },
+          "vs_serial": {
+            "speedup": 1.3045112824864313,
+            "cost_ratio": 0.9045533111456808
+          }
+        }
+      }
+    },
+    {
+      "link": {
+        "name": "metro40",
+        "gbps": 40,
+        "latency_us": 225,
+        "first_hour": 1,
+        "second_hour": 0.2,
+        "egress_gb": 0.0
+      },
+      "one_us": 216000.0,
+      "one_usd": 6e-05,
+      "options": {
+        "time": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 594.4645847553188,
+                "payload": 896066
+              }
+            ],
+            "finish": 1564.4645847553188,
+            "payload": 896066
+          },
+          "us": 211446.4584755319,
+          "usd": 7.04821528251773e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.021535198826681,
+          "cost_ratio": 1.1747025470862882,
+          "vs_adamw": {
+            "speedup": 0.5296849179101308,
+            "cost_ratio": 2.265497769380699
+          },
+          "vs_serial": {
+            "speedup": 1.1776030764252017,
+            "cost_ratio": 1.0190190769905152
+          }
+        },
+        "money": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 594.4645847553188,
+                "payload": 896066
+              }
+            ],
+            "finish": 1564.4645847553188,
+            "payload": 896066
+          },
+          "us": 211446.4584755319,
+          "usd": 7.04821528251773e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.021535198826681,
+          "cost_ratio": 1.1747025470862882,
+          "vs_adamw": {
+            "speedup": 0.5296849179101308,
+            "cost_ratio": 2.265497769380699
+          },
+          "vs_serial": {
+            "speedup": 1.1776030764252017,
+            "cost_ratio": 1.0190190769905152
+          }
+        },
+        "dense_dp": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 594.4645847553188,
+                "payload": 896066
+              }
+            ],
+            "finish": 1564.4645847553188,
+            "payload": 896066
+          },
+          "us": 211446.4584755319,
+          "usd": 7.04821528251773e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.021535198826681,
+          "cost_ratio": 1.1747025470862882,
+          "vs_adamw": {
+            "speedup": 0.5296849179101308,
+            "cost_ratio": 2.265497769380699
+          },
+          "vs_serial": {
+            "speedup": 1.1776030764252017,
+            "cost_ratio": 1.0190190769905152
+          }
+        },
+        "fused": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 594.4645847553188,
+                "payload": 896066
+              }
+            ],
+            "finish": 1564.4645847553188,
+            "payload": 896066
+          },
+          "us": 211446.4584755319,
+          "usd": 7.04821528251773e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.021535198826681,
+          "cost_ratio": 1.1747025470862882,
+          "vs_adamw": {
+            "speedup": 0.5296849179101308,
+            "cost_ratio": 2.265497769380699
+          },
+          "vs_serial": {
+            "speedup": 1.1776030764252017,
+            "cost_ratio": 1.0190190769905152
+          }
+        }
+      }
+    },
+    {
+      "link": {
+        "name": "metro10",
+        "gbps": 10,
+        "latency_us": 125,
+        "first_hour": 1,
+        "second_hour": 0.22,
+        "egress_gb": 0.015
+      },
+      "one_us": 216000.0,
+      "one_usd": 6e-05,
+      "options": {
+        "time": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "owner",
+                "duration_us": 420.4748226071838,
+                "payload": 18076
+              },
+              {
+                "lo": 1,
+                "hi": 4,
+                "start": 0,
+                "end": 107712,
+                "ready": 1.0,
+                "name": "owner",
+                "duration_us": 647.7281139312115,
+                "payload": 452458
+              }
+            ],
+            "finish": 1617.7281139312115,
+            "payload": 470534
+          },
+          "us": 216772.81139312114,
+          "usd": 0.0007792628971943355,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.9964349247114777,
+          "cost_ratio": 12.987714953238925,
+          "vs_adamw": {
+            "speedup": 0.5166699609615069,
+            "cost_ratio": 25.0477359812465
+          },
+          "vs_serial": {
+            "speedup": 1.1486680382090644,
+            "cost_ratio": 11.266451525701237
+          }
+        },
+        "money": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "tree-1-1-2-2",
+                "duration_us": 1058.6202840938488,
+                "payload": 75241.66666666667
+              }
+            ],
+            "finish": 2028.6202840938488,
+            "payload": 75241.66666666667
+          },
+          "us": 257862.0284093849,
+          "usd": 0.00020024907629429152,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.8376572593196071,
+          "cost_ratio": 3.3374846049048585,
+          "vs_adamw": {
+            "speedup": 0.4343408011286851,
+            "cost_ratio": 6.436577452316514
+          },
+          "vs_serial": {
+            "speedup": 0.9656326739378803,
+            "cost_ratio": 2.895167368110239
+          }
+        },
+        "dense_dp": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "dense",
+                "duration_us": 287.9489174912877,
+                "payload": 34370
+              },
+              {
+                "lo": 1,
+                "hi": 4,
+                "start": 0,
+                "end": 107712,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 695.6447223033888,
+                "payload": 861762
+              }
+            ],
+            "finish": 1665.6447223033888,
+            "payload": 896132
+          },
+          "us": 221564.47223033887,
+          "usd": 0.0014192837378113926,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.9748855393000281,
+          "cost_ratio": 23.65472896352321,
+          "vs_adamw": {
+            "speedup": 0.5054962055629775,
+            "cost_ratio": 45.61983442965191
+          },
+          "vs_serial": {
+            "speedup": 1.1238263855819768,
+            "cost_ratio": 20.519764884020134
+          }
+        },
+        "fused": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "owner",
+                "duration_us": 657.1493310381891,
+                "payload": 470466
+              }
+            ],
+            "finish": 1627.149331038189,
+            "payload": 470466
+          },
+          "us": 217714.9331038189,
+          "usd": 0.0007794801717740719,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.9921230341007379,
+          "cost_ratio": 12.991336196234531,
+          "vs_adamw": {
+            "speedup": 0.5144341658300122,
+            "cost_ratio": 25.05471980702374
+          },
+          "vs_serial": {
+            "speedup": 1.143697386532795,
+            "cost_ratio": 11.269592844926342
+          }
+        }
+      }
+    },
+    {
+      "link": {
+        "name": "regional25",
+        "gbps": 25,
+        "latency_us": 450,
+        "first_hour": 1,
+        "second_hour": 0.35,
+        "egress_gb": 0.0
+      },
+      "one_us": 216000.0,
+      "one_usd": 6e-05,
+      "options": {
+        "time": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 1121.5738123738624,
+                "payload": 896066
+              }
+            ],
+            "finish": 2091.5738123738624,
+            "payload": 896066
+          },
+          "us": 264157.38123738626,
+          "usd": 9.905901796401987e-05,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.8176943570086751,
+          "cost_ratio": 1.6509836327336644,
+          "vs_adamw": {
+            "speedup": 0.42398966659709075,
+            "cost_ratio": 3.18403986312921
+          },
+          "vs_serial": {
+            "speedup": 0.9426198837738893,
+            "cost_ratio": 1.4321785729737813
+          }
+        },
+        "money": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 1121.5738123738624,
+                "payload": 896066
+              }
+            ],
+            "finish": 2091.5738123738624,
+            "payload": 896066
+          },
+          "us": 264157.38123738626,
+          "usd": 9.905901796401987e-05,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.8176943570086751,
+          "cost_ratio": 1.6509836327336644,
+          "vs_adamw": {
+            "speedup": 0.42398966659709075,
+            "cost_ratio": 3.18403986312921
+          },
+          "vs_serial": {
+            "speedup": 0.9426198837738893,
+            "cost_ratio": 1.4321785729737813
+          }
+        },
+        "dense_dp": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 1121.5738123738624,
+                "payload": 896066
+              }
+            ],
+            "finish": 2091.5738123738624,
+            "payload": 896066
+          },
+          "us": 264157.38123738626,
+          "usd": 9.905901796401987e-05,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.8176943570086751,
+          "cost_ratio": 1.6509836327336644,
+          "vs_adamw": {
+            "speedup": 0.42398966659709075,
+            "cost_ratio": 3.18403986312921
+          },
+          "vs_serial": {
+            "speedup": 0.9426198837738893,
+            "cost_ratio": 1.4321785729737813
+          }
+        },
+        "fused": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 1121.5738123738624,
+                "payload": 896066
+              }
+            ],
+            "finish": 2091.5738123738624,
+            "payload": 896066
+          },
+          "us": 264157.38123738626,
+          "usd": 9.905901796401987e-05,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.8176943570086751,
+          "cost_ratio": 1.6509836327336644,
+          "vs_adamw": {
+            "speedup": 0.42398966659709075,
+            "cost_ratio": 3.18403986312921
+          },
+          "vs_serial": {
+            "speedup": 0.9426198837738893,
+            "cost_ratio": 1.4321785729737813
+          }
+        }
+      }
+    },
+    {
+      "link": {
+        "name": "wan100",
+        "gbps": 100,
+        "latency_us": 2400,
+        "first_hour": 1,
+        "second_hour": 0.1,
+        "egress_gb": 0.0
+      },
+      "one_us": 216000.0,
+      "one_usd": 6e-05,
+      "options": {
+        "time": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 4999.527316673336,
+                "payload": 896066
+              }
+            ],
+            "finish": 5969.527316673336,
+            "payload": 896066
+          },
+          "us": 651952.7316673336,
+          "usd": 0.0001992077791205742,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.33131236285733745,
+          "cost_ratio": 3.32012965200957,
+          "vs_adamw": {
+            "speedup": 0.17179159555565646,
+            "cost_ratio": 6.403107186018457
+          },
+          "vs_serial": {
+            "speedup": 0.38192952940498626,
+            "cost_ratio": 2.8801124692131213
+          }
+        },
+        "money": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 4999.527316673336,
+                "payload": 896066
+              }
+            ],
+            "finish": 5969.527316673336,
+            "payload": 896066
+          },
+          "us": 651952.7316673336,
+          "usd": 0.0001992077791205742,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.33131236285733745,
+          "cost_ratio": 3.32012965200957,
+          "vs_adamw": {
+            "speedup": 0.17179159555565646,
+            "cost_ratio": 6.403107186018457
+          },
+          "vs_serial": {
+            "speedup": 0.38192952940498626,
+            "cost_ratio": 2.8801124692131213
+          }
+        },
+        "dense_dp": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 4999.527316673336,
+                "payload": 896066
+              }
+            ],
+            "finish": 5969.527316673336,
+            "payload": 896066
+          },
+          "us": 651952.7316673336,
+          "usd": 0.0001992077791205742,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.33131236285733745,
+          "cost_ratio": 3.32012965200957,
+          "vs_adamw": {
+            "speedup": 0.17179159555565646,
+            "cost_ratio": 6.403107186018457
+          },
+          "vs_serial": {
+            "speedup": 0.38192952940498626,
+            "cost_ratio": 2.8801124692131213
+          }
+        },
+        "fused": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 4999.527316673336,
+                "payload": 896066
+              }
+            ],
+            "finish": 5969.527316673336,
+            "payload": 896066
+          },
+          "us": 651952.7316673336,
+          "usd": 0.0001992077791205742,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.33131236285733745,
+          "cost_ratio": 3.32012965200957,
+          "vs_adamw": {
+            "speedup": 0.17179159555565646,
+            "cost_ratio": 6.403107186018457
+          },
+          "vs_serial": {
+            "speedup": 0.38192952940498626,
+            "cost_ratio": 2.8801124692131213
+          }
+        }
+      }
+    },
+    {
+      "link": {
+        "name": "studio2",
+        "gbps": 2,
+        "latency_us": 28,
+        "first_hour": 1,
+        "second_hour": 0.12,
+        "egress_gb": 0.0
+      },
+      "one_us": 216000.0,
+      "one_usd": 6e-05,
+      "options": {
+        "time": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "tree-1-1-1-1-1-1",
+                "duration_us": 380.4402788318249,
+                "payload": 2864
+              },
+              {
+                "lo": 1,
+                "hi": 4,
+                "start": 0,
+                "end": 107712,
+                "ready": 1.0,
+                "name": "tree-1-2-2",
+                "duration_us": 480.11333981386923,
+                "payload": 84407.5
+              }
+            ],
+            "finish": 1450.1133398138693,
+            "payload": 87271.5
+          },
+          "us": 200011.33398138694,
+          "usd": 6.222574834976483e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.0799387999687107,
+          "cost_ratio": 1.0370958058294137,
+          "vs_adamw": {
+            "speedup": 0.5599682666504425,
+            "cost_ratio": 2.0001133398138697
+          },
+          "vs_serial": {
+            "speedup": 1.2449294499639303,
+            "cost_ratio": 0.8996493737315397
+          }
+        },
+        "money": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "tree-1-1-1-1-1-1",
+                "duration_us": 380.4402788318249,
+                "payload": 2864
+              },
+              {
+                "lo": 1,
+                "hi": 4,
+                "start": 0,
+                "end": 107712,
+                "ready": 1.0,
+                "name": "tree-1-2-2",
+                "duration_us": 480.11333981386923,
+                "payload": 84407.5
+              }
+            ],
+            "finish": 1450.1133398138693,
+            "payload": 87271.5
+          },
+          "us": 200011.33398138694,
+          "usd": 6.222574834976483e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.0799387999687107,
+          "cost_ratio": 1.0370958058294137,
+          "vs_adamw": {
+            "speedup": 0.5599682666504425,
+            "cost_ratio": 2.0001133398138697
+          },
+          "vs_serial": {
+            "speedup": 1.2449294499639303,
+            "cost_ratio": 0.8996493737315397
+          }
+        },
+        "dense_dp": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "dense",
+                "duration_us": 154.8033210732606,
+                "payload": 34370
+              },
+              {
+                "lo": 1,
+                "hi": 2,
+                "start": 57984,
+                "end": 107712,
+                "ready": 0.87862,
+                "name": "dense",
+                "duration_us": 1034.0637992186557,
+                "payload": 397890
+              },
+              {
+                "lo": 2,
+                "hi": 4,
+                "start": 0,
+                "end": 57984,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 1193.8167593323967,
+                "payload": 463938
+              }
+            ],
+            "finish": 3080.141958551052,
+            "payload": 896198
+          },
+          "us": 363014.1958551052,
+          "usd": 0.00011293774982158829,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.5950180529199333,
+          "cost_ratio": 1.8822958303598047,
+          "vs_adamw": {
+            "speedup": 0.30852787929181724,
+            "cost_ratio": 3.6301419585510524
+          },
+          "vs_serial": {
+            "speedup": 0.6859235887827009,
+            "cost_ratio": 1.6328349371795898
+          }
+        },
+        "fused": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "tree-1-2-2",
+                "duration_us": 489.1955541993041,
+                "payload": 87653.83333333333
+              }
+            ],
+            "finish": 1459.195554199304,
+            "payload": 87653.83333333333
+          },
+          "us": 200919.5554199304,
+          "usd": 6.250830613064502e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.0750571269608418,
+          "cost_ratio": 1.041805102177417,
+          "vs_adamw": {
+            "speedup": 0.5574370287945105,
+            "cost_ratio": 2.0091955541993043
+          },
+          "vs_serial": {
+            "speedup": 1.2393019658020814,
+            "cost_ratio": 0.903734546467157
+          }
+        }
+      }
+    },
+    {
+      "link": {
+        "name": "office1",
+        "gbps": 1,
+        "latency_us": 18,
+        "first_hour": 1,
+        "second_hour": 0.18,
+        "egress_gb": 0.0
+      },
+      "one_us": 216000.0,
+      "one_usd": 6e-05,
+      "options": {
+        "time": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "tree-1-1-1-1-1-1",
+                "duration_us": 294.8595143338203,
+                "payload": 2864
+              },
+              {
+                "lo": 1,
+                "hi": 4,
+                "start": 0,
+                "end": 107712,
+                "ready": 1.0,
+                "name": "tree-1-1-2-2",
+                "duration_us": 599.7851086585719,
+                "payload": 72352.16666666667
+              }
+            ],
+            "finish": 1569.785108658572,
+            "payload": 75216.16666666667
+          },
+          "us": 211978.51086585718,
+          "usd": 6.948184522825319e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.018971211363437,
+          "cost_ratio": 1.1580307538042198,
+          "vs_adamw": {
+            "speedup": 0.5283554429291896,
+            "cost_ratio": 2.2333450251938527
+          },
+          "vs_serial": {
+            "speedup": 1.1746473686550734,
+            "cost_ratio": 1.004556798480769
+          }
+        },
+        "money": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "tree-1-1-1-1-1-1",
+                "duration_us": 294.8595143338203,
+                "payload": 2864
+              },
+              {
+                "lo": 1,
+                "hi": 4,
+                "start": 0,
+                "end": 107712,
+                "ready": 1.0,
+                "name": "tree-1-1-2-2",
+                "duration_us": 599.7851086585719,
+                "payload": 72352.16666666667
+              }
+            ],
+            "finish": 1569.785108658572,
+            "payload": 75216.16666666667
+          },
+          "us": 211978.51086585718,
+          "usd": 6.948184522825319e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.018971211363437,
+          "cost_ratio": 1.1580307538042198,
+          "vs_adamw": {
+            "speedup": 0.5283554429291896,
+            "cost_ratio": 2.2333450251938527
+          },
+          "vs_serial": {
+            "speedup": 1.1746473686550734,
+            "cost_ratio": 1.004556798480769
+          }
+        },
+        "dense_dp": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "dense",
+                "duration_us": 216.99804659174427,
+                "payload": 34370
+              },
+              {
+                "lo": 1,
+                "hi": 2,
+                "start": 57984,
+                "end": 107712,
+                "ready": 0.87862,
+                "name": "dense",
+                "duration_us": 1971.4294028825345,
+                "payload": 397890
+              },
+              {
+                "lo": 2,
+                "hi": 4,
+                "start": 0,
+                "end": 57984,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 2290.192283110016,
+                "payload": 463938
+              }
+            ],
+            "finish": 5113.883085992551,
+            "payload": 896198
+          },
+          "us": 566388.308599255,
+          "usd": 0.00018564950115197804,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.3813638041614832,
+          "cost_ratio": 3.0941583525329674,
+          "vs_adamw": {
+            "speedup": 0.19774419475039867,
+            "cost_ratio": 5.967305394170723
+          },
+          "vs_serial": {
+            "speedup": 0.43962771868615425,
+            "cost_ratio": 2.6840891732816106
+          }
+        },
+        "fused": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "tree-1-1-2-2",
+                "duration_us": 615.0681243145227,
+                "payload": 75241.66666666667
+              }
+            ],
+            "finish": 1585.0681243145227,
+            "payload": 75241.66666666667
+          },
+          "us": 213506.81243145227,
+          "usd": 6.998278851919824e-05,
+          "faster": true,
+          "cheaper": false,
+          "speedup": 1.011677320925524,
+          "cost_ratio": 1.166379808653304,
+          "vs_adamw": {
+            "speedup": 0.5245734256650866,
+            "cost_ratio": 2.249446773831372
+          },
+          "vs_serial": {
+            "speedup": 1.1662391338447013,
+            "cost_ratio": 1.0117993520847939
+          }
+        }
+      }
+    },
+    {
+      "link": {
+        "name": "metered1",
+        "gbps": 1,
+        "latency_us": 70,
+        "first_hour": 1,
+        "second_hour": 0.06,
+        "egress_gb": 0.05
+      },
+      "one_us": 216000.0,
+      "one_usd": 6e-05,
+      "options": {
+        "time": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "tree-1",
+                "duration_us": 356.47799870972887,
+                "payload": 5700.083333333333
+              },
+              {
+                "lo": 1,
+                "hi": 4,
+                "start": 0,
+                "end": 107712,
+                "ready": 1.0,
+                "name": "tree-1-2-2",
+                "duration_us": 942.2666186666174,
+                "payload": 84407.5
+              }
+            ],
+            "finish": 1912.2666186666174,
+            "payload": 90107.58333333333
+          },
+          "us": 246226.66186666174,
+          "usd": 0.0005230379893274059,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.8772405001249204,
+          "cost_ratio": 8.717299822123431,
+          "vs_adamw": {
+            "speedup": 0.45486544450921795,
+            "cost_ratio": 16.811935371238047
+          },
+          "vs_serial": {
+            "speedup": 1.0112633543106722,
+            "cost_ratio": 7.561995026420326
+          }
+        },
+        "money": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "tree-1-1-1-1-1-1",
+                "duration_us": 1144.9792993407093,
+                "payload": 70911
+              }
+            ],
+            "finish": 2114.979299340709,
+            "payload": 70911
+          },
+          "us": 266497.9299340709,
+          "usd": 0.000433023834925032,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.8105128623454463,
+          "cost_ratio": 7.217063915417199,
+          "vs_adamw": {
+            "speedup": 0.4202659286235647,
+            "cost_ratio": 13.918623265447458
+          },
+          "vs_serial": {
+            "speedup": 0.9343412163148894,
+            "cost_ratio": 6.260585565181186
+          }
+        },
+        "dense_dp": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "dense",
+                "duration_us": 323.8617723817031,
+                "payload": 34370
+              },
+              {
+                "lo": 1,
+                "hi": 4,
+                "start": 0,
+                "end": 107712,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 4317.046380502713,
+                "payload": 861762
+              }
+            ],
+            "finish": 5287.046380502713,
+            "payload": 896132
+          },
+          "us": 583704.6380502713,
+          "usd": 0.004652528587870358,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.3700501690743754,
+          "cost_ratio": 77.54214313117262,
+          "vs_adamw": {
+            "speedup": 0.19187786544597243,
+            "cost_ratio": 149.5455617529758
+          },
+          "vs_serial": {
+            "speedup": 0.42658561157184943,
+            "cost_ratio": 67.26547355957145
+          }
+        },
+        "fused": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "tree-1-2-2",
+                "duration_us": 959.1635466041539,
+                "payload": 87653.83333333333
+              }
+            ],
+            "finish": 1929.163546604154,
+            "payload": 87653.83333333333
+          },
+          "us": 247916.35466041538,
+          "usd": 0.0005112667599833445,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.8712616006953919,
+          "cost_ratio": 8.521112666389074,
+          "vs_adamw": {
+            "speedup": 0.4517652744346477,
+            "cost_ratio": 16.433574428036074
+          },
+          "vs_serial": {
+            "speedup": 1.0043710119127436,
+            "cost_ratio": 7.391808578072451
+          }
+        }
+      }
+    },
+    {
+      "link": {
+        "name": "fiber750",
+        "gbps": 0.75,
+        "latency_us": 12,
+        "first_hour": 1,
+        "second_hour": 0.1,
+        "egress_gb": 0.0
+      },
+      "one_us": 216000.0,
+      "one_usd": 6e-05,
+      "options": {
+        "time": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "tree-1-1-1-1-1-1",
+                "duration_us": 243.97088628457124,
+                "payload": 2864
+              },
+              {
+                "lo": 1,
+                "hi": 4,
+                "start": 0,
+                "end": 107712,
+                "ready": 1.0,
+                "name": "tree-1-1-2-2",
+                "duration_us": 672.7565741915166,
+                "payload": 72352.16666666667
+              }
+            ],
+            "finish": 1642.7565741915166,
+            "payload": 75216.16666666667
+          },
+          "us": 219275.65741915166,
+          "usd": 6.700089532251857e-05,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.9850614634670088,
+          "cost_ratio": 1.1166815887086428,
+          "vs_adamw": {
+            "speedup": 0.5107726106865972,
+            "cost_ratio": 2.15360020679524
+          },
+          "vs_serial": {
+            "speedup": 1.135556964830024,
+            "cost_ratio": 0.9686876432171361
+          }
+        },
+        "money": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "tree-1-1-1-1-1-1",
+                "duration_us": 243.97088628457124,
+                "payload": 2864
+              },
+              {
+                "lo": 1,
+                "hi": 4,
+                "start": 0,
+                "end": 107712,
+                "ready": 1.0,
+                "name": "tree-1-1-2-2",
+                "duration_us": 672.7565741915166,
+                "payload": 72352.16666666667
+              }
+            ],
+            "finish": 1642.7565741915166,
+            "payload": 75216.16666666667
+          },
+          "us": 219275.65741915166,
+          "usd": 6.700089532251857e-05,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.9850614634670088,
+          "cost_ratio": 1.1166815887086428,
+          "vs_adamw": {
+            "speedup": 0.5107726106865972,
+            "cost_ratio": 2.15360020679524
+          },
+          "vs_serial": {
+            "speedup": 1.135556964830024,
+            "cost_ratio": 0.9686876432171361
+          }
+        },
+        "dense_dp": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "dense",
+                "duration_us": 259.831244703938,
+                "payload": 34370
+              },
+              {
+                "lo": 1,
+                "hi": 2,
+                "start": 57984,
+                "end": 107712,
+                "ready": 0.87862,
+                "name": "dense",
+                "duration_us": 2597.7098530916583,
+                "payload": 397890
+              },
+              {
+                "lo": 2,
+                "hi": 4,
+                "start": 0,
+                "end": 57984,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 3022.4793467283007,
+                "payload": 463938
+              }
+            ],
+            "finish": 6472.450599819958,
+            "payload": 896198
+          },
+          "us": 702245.0599819958,
+          "usd": 0.0002145748794389432,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.30758493339282134,
+          "cost_ratio": 3.5762479906490534,
+          "vs_adamw": {
+            "speedup": 0.1594884839814629,
+            "cost_ratio": 6.897049696251746
+          },
+          "vs_serial": {
+            "speedup": 0.35457707599450233,
+            "cost_ratio": 3.1022874135750826
+          }
+        },
+        "fused": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "tree-1-1-2-2",
+                "duration_us": 692.6790911772288,
+                "payload": 75241.66666666667
+              }
+            ],
+            "finish": 1662.6790911772287,
+            "payload": 75241.66666666667
+          },
+          "us": 221267.90911772285,
+          "usd": 6.760963889708199e-05,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.976192168404682,
+          "cost_ratio": 1.1268273149513666,
+          "vs_adamw": {
+            "speedup": 0.5061737169505759,
+            "cost_ratio": 2.173166964549064
+          },
+          "vs_serial": {
+            "speedup": 1.1253326385776197,
+            "cost_ratio": 0.9774887551385348
+          }
+        }
+      }
+    },
+    {
+      "link": {
+        "name": "fiber500",
+        "gbps": 0.5,
+        "latency_us": 25,
+        "first_hour": 1,
+        "second_hour": 0.15,
+        "egress_gb": 0.0
+      },
+      "one_us": 216000.0,
+      "one_usd": 6e-05,
+      "options": {
+        "time": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "tree-1-1-1-1-1-1",
+                "duration_us": 373.3891907893494,
+                "payload": 2864
+              },
+              {
+                "lo": 1,
+                "hi": 4,
+                "start": 0,
+                "end": 107712,
+                "ready": 1.0,
+                "name": "tree-1-1-2-2",
+                "duration_us": 998.5182746155098,
+                "payload": 72352.16666666667
+              }
+            ],
+            "finish": 1968.5182746155097,
+            "payload": 75216.16666666667
+          },
+          "us": 251851.82746155097,
+          "usd": 8.045266710577322e-05,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.8576471418813735,
+          "cost_ratio": 1.3408777850962204,
+          "vs_adamw": {
+            "speedup": 0.44470592541997145,
+            "cost_ratio": 2.5859785855427107
+          },
+          "vs_serial": {
+            "speedup": 0.9886765663354722,
+            "cost_ratio": 1.1631710906858779
+          }
+        },
+        "money": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "tree-1-1-1-1-1-1",
+                "duration_us": 373.3891907893494,
+                "payload": 2864
+              },
+              {
+                "lo": 1,
+                "hi": 4,
+                "start": 0,
+                "end": 107712,
+                "ready": 1.0,
+                "name": "tree-1-1-2-2",
+                "duration_us": 998.5182746155098,
+                "payload": 72352.16666666667
+              }
+            ],
+            "finish": 1968.5182746155097,
+            "payload": 75216.16666666667
+          },
+          "us": 251851.82746155097,
+          "usd": 8.045266710577322e-05,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.8576471418813735,
+          "cost_ratio": 1.3408777850962204,
+          "vs_adamw": {
+            "speedup": 0.44470592541997145,
+            "cost_ratio": 2.5859785855427107
+          },
+          "vs_serial": {
+            "speedup": 0.9886765663354722,
+            "cost_ratio": 1.1631710906858779
+          }
+        },
+        "dense_dp": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "dense",
+                "duration_us": 396.8744321734979,
+                "payload": 34370
+              },
+              {
+                "lo": 1,
+                "hi": 4,
+                "start": 0,
+                "end": 107712,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 8373.935488415518,
+                "payload": 861762
+              }
+            ],
+            "finish": 9343.935488415518,
+            "payload": 896132
+          },
+          "us": 989393.5488415519,
+          "usd": 0.0003160562725466068,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.21831555325270438,
+          "cost_ratio": 5.267604542443447,
+          "vs_adamw": {
+            "speedup": 0.11320065724214301,
+            "cost_ratio": 10.158951617569505
+          },
+          "vs_serial": {
+            "speedup": 0.2516693183329787,
+            "cost_ratio": 4.569488277782267
+          }
+        },
+        "fused": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "tree-1-1-2-2",
+                "duration_us": 1027.7197942607447,
+                "payload": 75241.66666666667
+              }
+            ],
+            "finish": 1997.7197942607447,
+            "payload": 75241.66666666667
+          },
+          "us": 254771.97942607448,
+          "usd": 8.138549342777377e-05,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.8478169400205775,
+          "cost_ratio": 1.3564248904628962,
+          "vs_adamw": {
+            "speedup": 0.4396087837143735,
+            "cost_ratio": 2.6159622887498712
+          },
+          "vs_serial": {
+            "speedup": 0.9773445280792769,
+            "cost_ratio": 1.1766577363051631
+          }
+        }
+      }
+    },
+    {
+      "link": {
+        "name": "broadband200",
+        "gbps": 0.2,
+        "latency_us": 180,
+        "first_hour": 1,
+        "second_hour": 0.06,
+        "egress_gb": 0.0
+      },
+      "one_us": 216000.0,
+      "one_usd": 6e-05,
+      "options": {
+        "time": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "tree-1-1-2-2",
+                "duration_us": 3229.503407858847,
+                "payload": 75241.66666666667
+              }
+            ],
+            "finish": 4199.503407858847,
+            "payload": 75241.66666666667
+          },
+          "us": 474950.3407858847,
+          "usd": 0.0001398464892313994,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.4547843878637752,
+          "cost_ratio": 2.3307748205233234,
+          "vs_adamw": {
+            "speedup": 0.23581412704047602,
+            "cost_ratio": 4.495065725294981
+          },
+          "vs_serial": {
+            "speedup": 0.5242653360096298,
+            "cost_ratio": 2.021876952743124
+          }
+        },
+        "money": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "tree-1-1-2-2",
+                "duration_us": 3229.503407858847,
+                "payload": 75241.66666666667
+              }
+            ],
+            "finish": 4199.503407858847,
+            "payload": 75241.66666666667
+          },
+          "us": 474950.3407858847,
+          "usd": 0.0001398464892313994,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.4547843878637752,
+          "cost_ratio": 2.3307748205233234,
+          "vs_adamw": {
+            "speedup": 0.23581412704047602,
+            "cost_ratio": 4.495065725294981
+          },
+          "vs_serial": {
+            "speedup": 0.5242653360096298,
+            "cost_ratio": 2.021876952743124
+          }
+        },
+        "dense_dp": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 1,
+                "start": 107712,
+                "end": 112000,
+                "ready": 0.55391,
+                "name": "dense",
+                "duration_us": 1211.8831899928834,
+                "payload": 34370
+              },
+              {
+                "lo": 1,
+                "hi": 4,
+                "start": 0,
+                "end": 107712,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 21140.57359059793,
+                "payload": 861762
+              }
+            ],
+            "finish": 22889.749480590814,
+            "payload": 896132
+          },
+          "us": 2343974.9480590816,
+          "usd": 0.0006901704013729518,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.09215115553127301,
+          "cost_ratio": 11.50284002288253,
+          "vs_adamw": {
+            "speedup": 0.047782080645845264,
+            "cost_ratio": 22.184048615559167
+          },
+          "vs_serial": {
+            "speedup": 0.10622980429299528,
+            "cost_ratio": 9.978367248765569
+          }
+        },
+        "fused": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "tree-1-1-2-2",
+                "duration_us": 3229.503407858847,
+                "payload": 75241.66666666667
+              }
+            ],
+            "finish": 4199.503407858847,
+            "payload": 75241.66666666667
+          },
+          "us": 474950.3407858847,
+          "usd": 0.0001398464892313994,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.4547843878637752,
+          "cost_ratio": 2.3307748205233234,
+          "vs_adamw": {
+            "speedup": 0.23581412704047602,
+            "cost_ratio": 4.495065725294981
+          },
+          "vs_serial": {
+            "speedup": 0.5242653360096298,
+            "cost_ratio": 2.021876952743124
+          }
+        }
+      }
+    },
+    {
+      "link": {
+        "name": "distant2",
+        "gbps": 2,
+        "latency_us": 6500,
+        "first_hour": 1,
+        "second_hour": 0.07,
+        "egress_gb": 0.02
+      },
+      "one_us": 216000.0,
+      "one_usd": 6e-05,
+      "options": {
+        "time": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 15539.445890339997,
+                "payload": 896066
+              }
+            ],
+            "finish": 16509.445890339997,
+            "payload": 896066
+          },
+          "us": 1705944.5890339997,
+          "usd": 0.002299176641740661,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.12661607029235994,
+          "cost_ratio": 38.31961069567768,
+          "vs_adamw": {
+            "speedup": 0.06565277718863108,
+            "cost_ratio": 73.90210634166411
+          },
+          "vs_serial": {
+            "speedup": 0.1459601921425816,
+            "cost_ratio": 33.24110807335896
+          }
+        },
+        "money": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "tree-4",
+                "duration_us": 27172.34715553678,
+                "payload": 160649.5
+              }
+            ],
+            "finish": 28142.34715553678,
+            "payload": 160649.5
+          },
+          "us": 2869234.715553678,
+          "usd": 0.00117409931823401,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.07528139779889646,
+          "cost_ratio": 19.56832197056683,
+          "vs_adamw": {
+            "speedup": 0.03903479885868706,
+            "cost_ratio": 37.73890665752175
+          },
+          "vs_serial": {
+            "speedup": 0.08678272246261676,
+            "cost_ratio": 16.97492990217846
+          }
+        },
+        "dense_dp": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 15539.445890339997,
+                "payload": 896066
+              }
+            ],
+            "finish": 16509.445890339997,
+            "payload": 896066
+          },
+          "us": 1705944.5890339997,
+          "usd": 0.002299176641740661,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.12661607029235994,
+          "cost_ratio": 38.31961069567768,
+          "vs_adamw": {
+            "speedup": 0.06565277718863108,
+            "cost_ratio": 73.90210634166411
+          },
+          "vs_serial": {
+            "speedup": 0.1459601921425816,
+            "cost_ratio": 33.24110807335896
+          }
+        },
+        "fused": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 15539.445890339997,
+                "payload": 896066
+              }
+            ],
+            "finish": 16509.445890339997,
+            "payload": 896066
+          },
+          "us": 1705944.5890339997,
+          "usd": 0.002299176641740661,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.12661607029235994,
+          "cost_ratio": 38.31961069567768,
+          "vs_adamw": {
+            "speedup": 0.06565277718863108,
+            "cost_ratio": 73.90210634166411
+          },
+          "vs_serial": {
+            "speedup": 0.1459601921425816,
+            "cost_ratio": 33.24110807335896
+          }
+        }
+      }
+    },
+    {
+      "link": {
+        "name": "satellite50",
+        "gbps": 0.05,
+        "latency_us": 24000,
+        "first_hour": 1,
+        "second_hour": 0.03,
+        "egress_gb": 0.08
+      },
+      "one_us": 216000.0,
+      "one_usd": 6e-05,
+      "options": {
+        "time": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "tree-4",
+                "duration_us": 114183.79645936927,
+                "payload": 160649.5
+              }
+            ],
+            "finish": 115153.79645936927,
+            "payload": 160649.5
+          },
+          "us": 11570379.645936927,
+          "usd": 0.004595610176476399,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.018668358913862513,
+          "cost_ratio": 76.59350294127331,
+          "vs_adamw": {
+            "speedup": 0.00967988980718797,
+            "cost_ratio": 147.71604138674138
+          },
+          "vs_serial": {
+            "speedup": 0.021520469303480394,
+            "cost_ratio": 66.44255676833347
+          }
+        },
+        "money": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "tree-4",
+                "duration_us": 114183.79645936927,
+                "payload": 160649.5
+              }
+            ],
+            "finish": 115153.79645936927,
+            "payload": 160649.5
+          },
+          "us": 11570379.645936927,
+          "usd": 0.004595610176476399,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.018668358913862513,
+          "cost_ratio": 76.59350294127331,
+          "vs_adamw": {
+            "speedup": 0.00967988980718797,
+            "cost_ratio": 147.71604138674138
+          },
+          "vs_serial": {
+            "speedup": 0.021520469303480394,
+            "cost_ratio": 66.44255676833347
+          }
+        },
+        "dense_dp": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "dense",
+                "duration_us": 135636.73809754898,
+                "payload": 896066
+              }
+            ],
+            "finish": 136606.73809754898,
+            "payload": 896066
+          },
+          "us": 13715673.809754899,
+          "usd": 0.011092734673346542,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.01574840602044472,
+          "cost_ratio": 184.87891122244235,
+          "vs_adamw": {
+            "speedup": 0.008165840158749113,
+            "cost_ratio": 356.552185928996
+          },
+          "vs_serial": {
+            "speedup": 0.018154412495790438,
+            "cost_ratio": 160.37688684356448
+          }
+        },
+        "fused": {
+          "schedule": {
+            "buckets": [
+              {
+                "lo": 0,
+                "hi": 4,
+                "start": 0,
+                "end": 112000,
+                "ready": 1.0,
+                "name": "tree-4",
+                "duration_us": 114183.79645936927,
+                "payload": 160649.5
+              }
+            ],
+            "finish": 115153.79645936927,
+            "payload": 160649.5
+          },
+          "us": 11570379.645936927,
+          "usd": 0.004595610176476399,
+          "faster": false,
+          "cheaper": false,
+          "speedup": 0.018668358913862513,
+          "cost_ratio": 76.59350294127331,
+          "vs_adamw": {
+            "speedup": 0.00967988980718797,
+            "cost_ratio": 147.71604138674138
+          },
+          "vs_serial": {
+            "speedup": 0.021520469303480394,
+            "cost_ratio": 66.44255676833347
+          }
+        }
+      }
+    }
+  ],
+  "sources": {
+    "artifacts/calibration.npz": "fb4bf9dcb11c49cd8bbd6efe9a7c997ebb7923caedf36657bd4b2387e2a3fbe6",
+    "artifacts/profile.json": "af0ba47442b421abbf75bbaf2eb07eafb3c083eec588a376fd3fd9147c466825",
+    "bench/__init__.py": "849e5d2eaa35c86c824299de15ab31484e25fffb2dd16a101380a7490bbf9142",
+    "bench/calibrate.py": "92c1191df4180c578fe0953640749ca2b5b586389fa9e09526a63931556b8465",
+    "bench/events.py": "5a2c198c9c64ab9a2c621edeb9e4a1c7fed8774781efe8b003cd6602e1854dfb",
+    "bench/execute.py": "5f5f90c39e7d1e727275a75e170a7ad5638174d8dda99b6507c9506dd7597fa2",
+    "bench/freeze.py": "12d3208aa9b36499cf660fb00a59597854b11ba9cc1d7eab131e885eebe6d6ad",
+    "bench/methods.py": "ddc026dac3958107405cb21c4a21f43fc01f6281ba5e76b0002eb6c6c9b6f4cf",
+    "bench/model.py": "93977497e1d4232c357425d1a76f3f8c345b530ad1b61e7ba4ac932114d4939b",
+    "bench/scenarios.py": "3acec2b87f77620105207ccd7a946ef596311a450fce3cf2d1f46758722fdb2f",
+    "bench/score.py": "df1a356e266187e320320ae251b27e301de950c7815d08dc46e7c13757a34e76",
+    "bench/train.py": "62b464fb82cb4e3b7db31c855fc4e7f0136926e83bd29f289eb202f53058d285",
+    "bench/tune.py": "d1e4c0e9575cf7c088d9756a456f0c0ca1a2409324436d37ff8973e3e1113541",
+    "results/dev/adamw-0.json": "5c76e37621ac39c2644ae862e81ad3b3dfdf8989e4e282ad02cc3b75df7c9760",
+    "results/dev/adamw-1.json": "e09d057c2bbc7d5998b736bd05cd2b1101498a38cb9bbcb6348ce1bcc0217c6f",
+    "results/dev/adamw-2.json": "c2ff986238a940fabbdf527b245da9e4a4771c22ad0390c7031d32cb7efb43ce",
+    "results/dev/dense-0.json": "5ca4bfd46f551181cb8b3ed49ebc0957bd83b1cc46f0f7908d0d544e52683f7d",
+    "results/dev/dense-1.json": "84c326e0e972d854036680ae3d6c12418baf2c56d9e593a2ea1267fd0f560e72",
+    "results/dev/dense-2.json": "4ffe9385fc49431714942b1e07bbb8a274f54f6cc0ebb9921a2c3caf19dd61ad",
+    "results/dev/ef-0.json": "6881df0639af9fcc10ad23b3a2dc5942dc8bb6ad31b6187b1ec169b8b6d8a1a0",
+    "results/dev/ef-1.json": "80bd3bbece44053f60939b2b73877a5f39d9b15169d9181198560f3c20e39a9c",
+    "results/dev/ef-2.json": "82c2fd0dde5c5f5a09955401fd38302dce69d593835c710da8bdcbcbf1727b19",
+    "results/dev/single-0.json": "d093931d9eb14b850e311fa23e548aca0b27b3b534d53295e975f1a4671d7424",
+    "results/dev/single-1.json": "e8a4be8b7b1e26b6b53dd57f7471335ecde052b51878b4f568cb237c6e695036",
+    "results/dev/single-2.json": "a0ee38c7a453dcd39a5dffb054e52e7bba0ac265102768fa7d02cc6b51046148",
+    "results/dev/stream-0.json": "92616cfbab02b068bdb66e44fc5b5be3d4a413ccbdb608d07e087b27e35a2fae",
+    "results/dev/stream-1.json": "1234d0e819301751a7304c8702c88412a872296ece6f7a95a9b635d614b1cf37",
+    "results/dev/stream-2.json": "97d2a0f3a4a2e415aa4c3f159cfede4f919c04366e0c1ce9c0db107c1f87c089",
+    "results/dev/vote-0.json": "5d5aaae986f4dd2a1c673e44ca9956e78c874596be8c056e50e0801332f6d6ea",
+    "results/dev/vote-1.json": "3e6d4ee0031c273a777ce6da646457448205b1c009080697dacf2ff6bb4ec38b",
+    "results/dev/vote-2.json": "57098b160a3de4f994fa6cc5ea3e199bb3953649f2d438a690ef9550600a0012",
+    "src/carrier/__init__.py": "cd7b13240e606d1f5e1e8d650fce954d7353a6385361e1e9c23fbe11b23d63da",
+    "src/carrier/__main__.py": "6d8b7d7846a845059d7a3107143f11131f63c5511d669b44085b15ec5e3d2279",
+    "src/carrier/cli.py": "0515f4d6b07b0c58dd98b07a9aad0eb715d42aaf62c7b0e0623d6e11f5e53e9f",
+    "src/carrier/codec.py": "a6100c5f428f000004936d09db05f52c928a0cca7f759153918d7f65a3cd8c44",
+    "src/carrier/compiler.py": "787f511f6dbd780dcb9df7ad9eac29aed816b2167cdf38108a5860243438167f",
+    "src/carrier/kernels.py": "286d840870e93685c9cc1a634480533da2312acdeeb00f2b4646121b715dbe13",
+    "src/carrier/optimizer.py": "052fc9856cf8c4c296df6d11a9eb7ec0c07720cf7c21f4e2e03421e84ee9fb92",
+    "src/carrier/pipes.py": "dbcb4cbcadb9151a5e78c79bfcc4aa6c10a70a7082455d9656651cf5ed6cb329",
+    "src/carrier/plan.py": "3e5f45ff01d77bfbc82d1a1d1ed5a7bf64aac88ac35789b084580756aa20bc17",
+    "src/carrier/protocol.py": "7ba2bc07f40a2169a68c96537d58dd2731a525c80db6bb70b3267d32138e3395",
+    "src/carrier/schedule.py": "b03f31d43276ac03700f038a37548bb21b71ee75a39455a2b15053d45aac91fb",
+    "src/carrier/step.py": "634dc31986186a664953cd4cc8446d34a38534ae2ca2543b50120230294a2a72"
+  },
+  "created": "2026-12-27T07:50:25.449488+00:00"
+}
