@@ -94,7 +94,9 @@ class Module:
         }
         self.kernels = {
             k: instructions(b)
-            for k, b in re.findall(r"\.visible \.entry (\w+)\([^)]*\)\s*\{(.*?)\n\}", text, re.DOTALL)
+            for k, b in re.findall(
+                r"\.visible \.entry (\w+)\([^)]*\)\s*\{(.*?)\n\}", text, re.DOTALL
+            )
         }
         self.ran = set()
 

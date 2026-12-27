@@ -60,6 +60,29 @@ torchrun --nnodes=2 --nproc-per-node=1 --node-rank="$NODE_RANK" \
 
 Set `NODE_RANK` to 0 or 1. Use a matching CUDA-enabled PyTorch and CuPy installation. The optional `cuda` extra targets CUDA 12. CuPy compiles [generated CUDA C++](../artifacts/tree-1-2-2.cu) with NVRTC. The kernels create integer keys, pack ordered digits, resolve comparisons, pack five trits per byte and unpack answers. They share PyTorch buffers through DLPack on the current stream. PyTorch still performs compaction, optimizer arithmetic and grouped sends/receives. Use the script as a correctness gate before measuring a real network.
 
-No CUDA device was available during the reported study. Host emulation checks algorithmic thread bodies, without validating CUDA compilation, concurrency, device performance or NCCL. A local Gloo test was blocked at socket binding. The experiment uses a two-process pipe test and in-memory endpoint replay. The optimizer API sends one flat bucket. The timing study separately simulates a compiled multi-bucket launch schedule using real per-bucket packets. It makes no claim of measured asynchronous execution.
+No CUDA device was available during the reported study. Host emulation checks algorithmic thread bodies, without validating CUDA compilation, concurrency, device performance or NCCL. A local Gloo test was blocked at socket binding. The experiment uses a two-process pipe test and in-memory endpoint replay. The default optimizer sends one flat bucket. The timing study simulates a compiled multi-bucket launch schedule using real per-bucket packets. The optional scheduled executor has since been checked on CPU. The projected GPU overlap remains unmeasured.
 
 The [offline PTX build and instruction checker](../artifacts/ptx) provide a second check of emitted device code for sm_80. All 27 entries were exercised in software. NVRTC and execution on physical devices remain unverified.
+
+## Execute a selected schedule
+
+Use the same calibrated parameter layout and profile on each rank. The profile describes the exact flattened parameter boundaries, in model order. For a different model, record a fresh profile. A generic shape match alone cannot tell whether parameters have been reordered.
+
+```python
+import json
+from pathlib import Path
+from carrier.buckets import ScheduledCarrier
+from carrier.schedule import Link, choose
+
+profile = json.loads(Path("artifacts/profile.json").read_text())
+schedule = choose(profile, Link("example", gbps=5, latency_us=40))
+optimizer = ScheduledCarrier(model.parameters(), lr=0.001, schedule=schedule, profile=profile)
+try:
+    optimizer.backward_step(model.loss(local_batch))
+finally:
+    optimizer.close()
+```
+
+This operation clears gradients, performs one standard backward, dispatches ready buckets on a single worker and defers commit until all proposals succeed. Every rank must call it with compatible models, losses and schedules. It assumes one backward with no gradient mutations after accumulation. Do not use post-accumulation transforms, reentrant backward or multiple outstanding steps. Use the conventional `step()` after your own backward if overlap is inappropriate. Set `split=False` in `choose` to select a one-bucket alternative. Unexpected worker or backward failure requires coordinated process-group recovery. The executor does not implement process failover.
+
+An [independent two-process exercise](../results/scheduled-211) checks every stored model and state digest against serial execution. The operational example uses the exact frozen campus5 schedule, while the short snippet above uses the default analytical coefficients.

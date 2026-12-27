@@ -71,6 +71,8 @@ These are [pilot payloads](artifacts/profile.json) on a 112,000-parameter charac
 
 The second compilation pass [schedules buckets](src/carrier/schedule.py) using readiness, latency, throughput and codec costs. A longer protocol can lose to dense exchange on a fast or high-latency link. A second accelerator may improve time while increasing cost. A different optimizer can reach the target in fewer steps.
 
+In a [second two-process experiment](results/scheduled-211), the scheduled optimizer queued messages while backward was running. If the same buckets have to wait until backward finishes, the simulated time wins drop from 10 to 5. Selecting a fresh protocol for a single bucket recovers 10 wins in this study.
+
 ## Inspect and reproduce
 
 ```sh
@@ -83,6 +85,6 @@ python scripts/ptx_check.py
 python scripts/verify_study.py
 ```
 
-Tests use a C++17 compiler to execute the generated kernel bodies on the CPU. [Compiler details](docs/compiler.md) cover GPU prerequisites, rank setup, checkpoints and limits. The [study protocol](docs/study.md) defines the forecast, controls, held-out text and simulated billing. The [data](data/README.md) are included for offline runs.
+Tests use a C++17 compiler to execute the generated kernel bodies on the CPU. [Compiler details](docs/compiler.md) cover GPU prerequisites, rank setup, checkpoints and limits. The [reference environment](results/environment.md) records versions. The [study protocol](docs/study.md) defines the forecast, controls, held-out text and simulated billing. The [data](data/README.md) are included for offline runs.
 
 Carrier is distributed under the [MIT license](LICENSE). [Contributions](CONTRIBUTING.md) that include a counterexample or a reproducible measurement are particularly useful.

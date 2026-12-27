@@ -1,4 +1,4 @@
-include README.md requirements-study.txt LICENSE CONTRIBUTING.md
+include README.md CITATION.cff requirements-study.txt LICENSE CONTRIBUTING.md
 recursive-include bench *.py
 recursive-include tests *.py
 recursive-include docs *.md

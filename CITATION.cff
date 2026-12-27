@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+title: Carrier
+message: "Cite the specific version and forecast revision when using these results."
+type: software
+authors:
+  - name: Carrier contributors
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/nazeeh111/Carrier"
+keywords:
+  - PyTorch
+  - distributed optimization
+  - communication complexity
+  - compilation
