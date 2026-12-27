@@ -8,7 +8,7 @@ If one worker has +3 and the other has −2, a sign vote ties. Carrier returns +
 
 **Research prototype** · Two ranks · CPU tests and real transformer learning curves · Simulated links and accelerator costs · [PTX checked offline](artifacts/ptx) · GPU execution unverified
 
-[Results](results/README.md) · [Theory](docs/theory.md) · [Lean proof](formal/LowerBound.lean) · [Compiler](docs/compiler.md) · [Research](docs/related-work.md) · [Benchmark design](docs/study.md) · [License](LICENSE)
+[Results](results/README.md) · [Link Lab](lab/README.md) · [Theory](docs/theory.md) · [Lean proof](formal/LowerBound.lean) · [Compiler](docs/compiler.md) · [Research](docs/related-work.md) · [Benchmark design](docs/study.md) · [License](LICENSE)
 
 ## The result
 
@@ -19,6 +19,8 @@ At matched loss on 18 simulated links the time-selected schedule beat a single f
 ![Time to validation target on 18 simulated links](results/study/time.svg)
 
 When changing the update rule was allowed, error feedback had the lowest median time on 12 links, Streaming DiLoCo on four and single-device AdamW on two. See [all controls, failures and prices](results/README.md), [raw scores](results/study/scores.csv) and [traces](results/study/traces). The timing model has no physical GPU calibration.
+
+Try the [offline Link Lab](lab/README.md) to change the bandwidth, latency and price. Inspect the [cancellation sweep](results/stress) for a case where the tree expands to 45.56 bits per coordinate and the two-round owner plan wins.
 
 ## Try the cancellation check
 

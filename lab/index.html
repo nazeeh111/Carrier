@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Carrier · Link lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav aria-label="Sections">
+  <a href="#top" aria-label="Carrier" title="Carrier" class="brand">
+    <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+      <path d="M28 5H14L4 15h14L28 5ZM4 27h14l10-10H14L4 27Z" fill="currentColor" stroke="none"/>
+    </svg>
+  </a>
+  <a href="#estimate" title="Forecast" aria-label="Forecast" aria-current="location">
+    <svg viewBox="0 0 24 24"><path d="M3 4v16h18M6 15l4-5 4 2 6-8"/></svg>
+  </a>
+  <a href="#packets" title="Wire schedule" aria-label="Wire schedule">
+    <svg viewBox="0 0 24 24"><path d="M3 6h11M10 12h11M3 18h11M17 3v6M7 9v6m10 0v6"/></svg>
+  </a>
+  <a href="#replay" title="Held-out results" aria-label="Held-out results">
+    <svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zM4 9h16M4 14h16M10 9v11"/></svg>
+  </a>
+  <a href="#notes" title="Method" aria-label="Method">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg>
+  </a>
+</nav>
+<main id="top">
+<header>
+  <div><div class="scope">Carrier &nbsp; / &nbsp; 112,000 parameters &nbsp; / &nbsp; Simulated links</div>
+  <h1>When does a second GPU pay off?</h1></div>
+  <a class="source" href="https://github.com/nazeeh111/Carrier">Source code ↗</a>
+</header>
+<noscript>This interactive report requires JavaScript. All study data is included offline.</noscript>
+<p class="error" role="alert" id="notice" hidden></p>
+<section id="estimate" aria-label="Forecast">
+  <div class="toolbar">
+    <label>Link profile<select id="profile" aria-label="Link profile"></select></label>
+    <label>Compare with<select id="ref">
+      <option value="single">One GPU · sign</option>
+      <option value="serial">One GPU · serial shards</option>
+      <option value="adamw">One GPU · AdamW</option>
+    </select></label>
+    <label>Optimize for<select id="objective">
+      <option value="time">Time</option><option value="money">Cost</option>
+    </select></label>
+    <button type="button" id="reset">Reset link</button>
+  </div>
+  <div class="board">
+    <div class="main-panel">
+      <div class="lead"><h2>Forecast to 2.85 nats</h2><span id="call" aria-live="polite"></span></div>
+      <dl class="metrics" id="metrics"></dl>
+      <h3>Speedup by bandwidth</h3>
+      <div class="legend"><span>Selected plan</span><span>Dense exchange</span><span>One GPU</span></div>
+      <div id="curve" class="chart"></div>
+      <p id="cross"></p>
+    </div>
+    <form class="settings" id="controls" novalidate>
+      <h2>Link assumptions</h2>
+      <label>Bandwidth <span>Gbit/s per direction</span>
+        <input id="gbps" type="number" min=".01" max="1000" step="any" required></label>
+      <label>Latency <span>µs one way</span>
+        <input id="latency_us" type="number" min="0" max="100000" step="any" required></label>
+      <label>Second GPU <span>USD per hour</span>
+        <input id="second_hour" type="number" min="0" max="50" step="any" required></label>
+      <label>Egress <span>USD per GB</span>
+        <input id="egress_gb" type="number" min="0" max="5" step="any" required></label>
+      <p>First GPU at $1/hour. Both devices are billed through the last validation.</p>
+    </form>
+  </div>
+</section>
+<section id="packets">
+  <div class="lead"><h2>Wire schedule</h2><span id="traffic"></span></div>
+  <div id="timeline" class="chart"></div>
+  <div class="table-scroll" tabindex="0" aria-label="Protocol plan"><table>
+    <thead><tr><th>Layers</th><th>Protocol</th><th>Coordinates</th><th>Ready</th><th>Rounds</th><th>Payload</th></tr></thead>
+    <tbody id="buckets"></tbody>
+  </table></div>
+  <p id="wire-note">One training step. Transfer time includes launch, codec and preflight. Payload counts both directions.</p>
+</section>
+<section id="replay">
+  <div class="lead"><h2>Held-out replay</h2><select aria-label="Validation loss target" id="target"><option value="2.85">2.85 nats</option><option value="2.65">2.65 nats</option></select></div>
+  <p id="replay-note"></p>
+  <div class="table-scroll" tabindex="0" aria-label="Benchmarks">
+    <table>
+      <thead><tr><th>Training rule</th><th>Steps</th><th>Time</th><th>Cost</th><th>Speedup</th><th>Hits</th></tr></thead>
+      <tbody id="results"></tbody>
+    </table>
+  </div>
+</section>
+<section id="notes">
+  <h2>How to read this study</h2>
+  <div class="notes">
+    <p>The forecast uses development learning curves and a model of two identical accelerators. Move the cursor on the plot to change bandwidth. Buckets can wait for a later gradient to avoid paying for another message.</p>
+    <p>Training ran on CPU. Accelerator time, links and prices are simulated. The held-out table uses independently trained models for different update rules. The exact protocols share gradients and are checked against a second serial training run.</p>
+    <p>Cost is in microdollars, one millionth of a dollar. A speedup above 1× saves time. A cost ratio below 1× saves money. Curves use a log scale for bandwidth. The small transformer and hypothetical rates limit generalization.</p>
+  </div>
+  <footer><a href="https://github.com/nazeeh111/Carrier/blob/main/docs/study.md">Study protocol ↗</a>
+  <a href="https://github.com/nazeeh111/Carrier/blob/9e0588a21f6e4b55aacc3cb9907ce5b605188dfd/results/study/forecast.md">Frozen forecast ↗</a>
+  <a href="https://github.com/nazeeh111/Carrier/blob/main/lab/fonts/OFL.txt">Public Sans license ↗</a></footer>
+</section>
+</main>
+<script src="data.js"></script>
+<script src="planner.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
