@@ -11,3 +11,5 @@ __pycache__/
 .DS_Store
 *.dylib
 *.so
+# Source trees kept by setuptools sdist --keep-temp
+/carrier_optim-*/
