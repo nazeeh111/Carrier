@@ -8,7 +8,17 @@ If one worker has +3 and the other has −2, a sign vote ties. Carrier returns +
 
 **Research prototype** · Two ranks · CPU tests and real transformer learning curves · Simulated links and accelerator costs · [PTX checked offline](artifacts/ptx) · GPU execution unverified
 
-[Theory](docs/theory.md) · [Lean proof](formal/LowerBound.lean) · [Compiler](docs/compiler.md) · [Research](docs/related-work.md) · [Benchmark design](docs/study.md) · [License](LICENSE)
+[Results](results/README.md) · [Theory](docs/theory.md) · [Lean proof](formal/LowerBound.lean) · [Compiler](docs/compiler.md) · [Research](docs/related-work.md) · [Benchmark design](docs/study.md) · [License](LICENSE)
+
+## The result
+
+Across **600 transformer steps**, the tested protocols matched dense exchange on every sign, parameter update and private momentum. [Two independent processes](results/pipe-107) repeated 200 steps with a checkpoint reload. The smallest fixed tree averaged **5.07 instead of 64 payload bits per coordinate** across both directions.
+
+At matched loss on 18 simulated links the time-selected schedule beat a single full-batch sign worker on **10** links. The cost-selected schedule saved money on **none**. The [public forecast](https://github.com/nazeeh111/Carrier/blob/9e0588a21f6e4b55aacc3cb9907ce5b605188dfd/results/study/forecast.md) got 17 of 18 decisions right for each objective. Always choosing one device for cost would have scored 18/18.
+
+![Time to validation target on 18 simulated links](results/study/time.svg)
+
+When changing the update rule was allowed, error feedback had the lowest median time on 12 links, Streaming DiLoCo on four and single-device AdamW on two. See [all controls, failures and prices](results/README.md), [raw scores](results/study/scores.csv) and [traces](results/study/traces). The timing model has no physical GPU calibration.
 
 ## Try the cancellation check
 
@@ -68,6 +78,7 @@ carrier emit artifacts/tree-1-2-2.json > candidate.cu
 carrier schedule artifacts/profile.json --gbps 5 --latency-us 40
 python -m pytest -q
 python scripts/ptx_check.py
+python scripts/verify_study.py
 ```
 
 Tests use a C++17 compiler to execute the generated kernel bodies on the CPU. [Compiler details](docs/compiler.md) cover GPU prerequisites, rank setup, checkpoints and limits. The [study protocol](docs/study.md) defines the forecast, controls, held-out text and simulated billing. The [data](data/README.md) are included for offline runs.

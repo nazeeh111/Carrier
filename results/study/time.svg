@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 696" width="980" height="696" role="img" aria-labelledby="title desc">
+<title id="title">Carrier against a single full-batch sign worker</title>
+<desc id="desc">Median paired speedup on eighteen simulated links. Ten exceed one. Circles mark the frozen forecast.</desc>
+<rect width="980" height="696" fill="#131217"/>
+<g font-family="system-ui, sans-serif" fill="#f5f5f6" font-size="15">
+<text x="32" y="42" fill="#efeff0" font-size="25" text-anchor="start">Time to 2.85 nats per character</text>
+<text x="32" y="72" fill="#b6b6bf" font-size="15" text-anchor="start">Speedup over one full-batch sign worker · median of three paired runs</text>
+<text x="946" y="42" fill="#9ba0ac" font-size="15" text-anchor="end">Simulated links</text>
+<path d="M244 119L244 621" stroke="#2f2e35" stroke-width="1" fill="none"/>
+<text x="244" y="109" fill="#c6c6ce" font-size="13" text-anchor="middle">0×</text>
+<path d="M335.0 119L335.0 621" stroke="#2f2e35" stroke-width="1" fill="none"/>
+<text x="335.0" y="109" fill="#c6c6ce" font-size="13" text-anchor="middle">0.25×</text>
+<path d="M426.0 119L426.0 621" stroke="#2f2e35" stroke-width="1" fill="none"/>
+<text x="426.0" y="109" fill="#c6c6ce" font-size="13" text-anchor="middle">0.5×</text>
+<path d="M517.0 119L517.0 621" stroke="#2f2e35" stroke-width="1" fill="none"/>
+<text x="517.0" y="109" fill="#c6c6ce" font-size="13" text-anchor="middle">0.75×</text>
+<path d="M608 119L608 621" stroke="#abaab1" stroke-width="1" fill="none"/>
+<text x="608" y="109" fill="#c6c6ce" font-size="13" text-anchor="middle">1×</text>
+<path d="M699.0 119L699.0 621" stroke="#2f2e35" stroke-width="1" fill="none"/>
+<text x="699.0" y="109" fill="#c6c6ce" font-size="13" text-anchor="middle">1.25×</text>
+<path d="M790.0 119L790.0 621" stroke="#2f2e35" stroke-width="1" fill="none"/>
+<text x="790.0" y="109" fill="#c6c6ce" font-size="13" text-anchor="middle">1.5×</text>
+<text x="32" y="109" fill="#c6c6ce" font-size="13" text-anchor="start">Profile</text>
+<text x="940" y="109" fill="#c6c6ce" font-size="13" text-anchor="end">Replay</text>
+<text x="32" y="139" fill="#efeff0" font-size="15" text-anchor="start">fabric400</text>
+<path d="M608 134L734.1 134" stroke="#64d8b9" stroke-width="7" fill="none"/>
+<circle cx="752.3" cy="134" r="5" stroke="#f5f5f6" fill="#131217" stroke-width="1.5"/>
+<text x="940" y="139" fill="#efeff0" font-size="15" text-anchor="end">1.346×</text>
+<text x="32" y="167" fill="#efeff0" font-size="15" text-anchor="start">fabric100</text>
+<path d="M608 162L724.0 162" stroke="#64d8b9" stroke-width="7" fill="none"/>
+<circle cx="744.8" cy="162" r="5" stroke="#f5f5f6" fill="#131217" stroke-width="1.5"/>
+<text x="940" y="167" fill="#efeff0" font-size="15" text-anchor="end">1.319×</text>
+<text x="32" y="195" fill="#efeff0" font-size="15" text-anchor="start">rack50</text>
+<path d="M608 190L716.4 190" stroke="#64d8b9" stroke-width="7" fill="none"/>
+<circle cx="735.3" cy="190" r="5" stroke="#f5f5f6" fill="#131217" stroke-width="1.5"/>
+<text x="940" y="195" fill="#efeff0" font-size="15" text-anchor="end">1.298×</text>
+<text x="32" y="223" fill="#efeff0" font-size="15" text-anchor="start">rack25</text>
+<path d="M608 218L701.9 218" stroke="#64d8b9" stroke-width="7" fill="none"/>
+<circle cx="718.1" cy="218" r="5" stroke="#f5f5f6" fill="#131217" stroke-width="1.5"/>
+<text x="940" y="223" fill="#efeff0" font-size="15" text-anchor="end">1.258×</text>
+<text x="32" y="251" fill="#efeff0" font-size="15" text-anchor="start">campus10</text>
+<path d="M608 246L677.7 246" stroke="#64d8b9" stroke-width="7" fill="none"/>
+<circle cx="689.3" cy="246" r="5" stroke="#f5f5f6" fill="#131217" stroke-width="1.5"/>
+<text x="940" y="251" fill="#efeff0" font-size="15" text-anchor="end">1.191×</text>
+<text x="32" y="279" fill="#efeff0" font-size="15" text-anchor="start">campus5</text>
+<path d="M608 274L645.2 274" stroke="#64d8b9" stroke-width="7" fill="none"/>
+<circle cx="657.5" cy="274" r="5" stroke="#f5f5f6" fill="#131217" stroke-width="1.5"/>
+<text x="940" y="279" fill="#efeff0" font-size="15" text-anchor="end">1.102×</text>
+<text x="32" y="307" fill="#efeff0" font-size="15" text-anchor="start">metro40</text>
+<path d="M608 302L610.7 302" stroke="#64d8b9" stroke-width="7" fill="none"/>
+<circle cx="615.8" cy="302" r="5" stroke="#f5f5f6" fill="#131217" stroke-width="1.5"/>
+<text x="940" y="307" fill="#efeff0" font-size="15" text-anchor="end">1.008×</text>
+<text x="32" y="335" fill="#efeff0" font-size="15" text-anchor="start">metro10</text>
+<path d="M608 330L598.7 330" stroke="#8b8e9b" stroke-width="7" fill="none"/>
+<circle cx="606.7" cy="330" r="5" stroke="#f5f5f6" fill="#131217" stroke-width="1.5"/>
+<text x="940" y="335" fill="#efeff0" font-size="15" text-anchor="end">0.974×</text>
+<text x="32" y="363" fill="#efeff0" font-size="15" text-anchor="start">regional25</text>
+<path d="M608 358L544.1 358" stroke="#8b8e9b" stroke-width="7" fill="none"/>
+<circle cx="541.6" cy="358" r="5" stroke="#f5f5f6" fill="#131217" stroke-width="1.5"/>
+<text x="940" y="363" fill="#efeff0" font-size="15" text-anchor="end">0.825×</text>
+<text x="32" y="391" fill="#efeff0" font-size="15" text-anchor="start">wan100</text>
+<path d="M608 386L358.9 386" stroke="#8b8e9b" stroke-width="7" fill="none"/>
+<circle cx="364.6" cy="386" r="5" stroke="#f5f5f6" fill="#131217" stroke-width="1.5"/>
+<text x="940" y="391" fill="#efeff0" font-size="15" text-anchor="end">0.316×</text>
+<text x="32" y="419" fill="#efeff0" font-size="15" text-anchor="start">studio2</text>
+<path d="M608 414L635.3 414" stroke="#64d8b9" stroke-width="7" fill="none"/>
+<circle cx="637.1" cy="414" r="5" stroke="#f5f5f6" fill="#131217" stroke-width="1.5"/>
+<text x="940" y="419" fill="#efeff0" font-size="15" text-anchor="end">1.075×</text>
+<text x="32" y="447" fill="#efeff0" font-size="15" text-anchor="start">office1</text>
+<path d="M608 442L619.4 442" stroke="#64d8b9" stroke-width="7" fill="none"/>
+<circle cx="614.9" cy="442" r="5" stroke="#f5f5f6" fill="#131217" stroke-width="1.5"/>
+<text x="940" y="447" fill="#efeff0" font-size="15" text-anchor="end">1.031×</text>
+<text x="32" y="475" fill="#efeff0" font-size="15" text-anchor="start">metered1</text>
+<path d="M608 470L562.9 470" stroke="#8b8e9b" stroke-width="7" fill="none"/>
+<circle cx="563.3" cy="470" r="5" stroke="#f5f5f6" fill="#131217" stroke-width="1.5"/>
+<text x="940" y="475" fill="#efeff0" font-size="15" text-anchor="end">0.876×</text>
+<text x="32" y="503" fill="#efeff0" font-size="15" text-anchor="start">fiber750</text>
+<path d="M608 498L612.1 498" stroke="#64d8b9" stroke-width="7" fill="none"/>
+<circle cx="602.6" cy="498" r="5" stroke="#f5f5f6" fill="#131217" stroke-width="1.5"/>
+<text x="940" y="503" fill="#efeff0" font-size="15" text-anchor="end">1.011×</text>
+<text x="32" y="531" fill="#efeff0" font-size="15" text-anchor="start">fiber500</text>
+<path d="M608 526L569.3 526" stroke="#8b8e9b" stroke-width="7" fill="none"/>
+<circle cx="556.2" cy="526" r="5" stroke="#f5f5f6" fill="#131217" stroke-width="1.5"/>
+<text x="940" y="531" fill="#efeff0" font-size="15" text-anchor="end">0.894×</text>
+<text x="32" y="559" fill="#efeff0" font-size="15" text-anchor="start">broadband200</text>
+<path d="M608 554L419.8 554" stroke="#8b8e9b" stroke-width="7" fill="none"/>
+<circle cx="409.5" cy="554" r="5" stroke="#f5f5f6" fill="#131217" stroke-width="1.5"/>
+<text x="940" y="559" fill="#efeff0" font-size="15" text-anchor="end">0.483×</text>
+<text x="32" y="587" fill="#efeff0" font-size="15" text-anchor="start">distant2</text>
+<path d="M608 582L291.3 582" stroke="#8b8e9b" stroke-width="7" fill="none"/>
+<circle cx="290.1" cy="582" r="5" stroke="#f5f5f6" fill="#131217" stroke-width="1.5"/>
+<text x="940" y="587" fill="#efeff0" font-size="15" text-anchor="end">0.130×</text>
+<text x="32" y="615" fill="#efeff0" font-size="15" text-anchor="start">satellite50</text>
+<path d="M608 610L251.1 610" stroke="#8b8e9b" stroke-width="7" fill="none"/>
+<circle cx="250.8" cy="610" r="5" stroke="#f5f5f6" fill="#131217" stroke-width="1.5"/>
+<text x="940" y="615" fill="#efeff0" font-size="15" text-anchor="end">0.020×</text>
+<circle cx="38" cy="663" r="5" stroke="#f5f5f6" fill="#131217" stroke-width="1.5"/>
+<text x="54" y="668" fill="#efeff0" font-size="14" text-anchor="start">Forecast</text>
+<path d="M189 663L213 663" stroke="#64d8b9" stroke-width="7" fill="none"/>
+<text x="226" y="668" fill="#efeff0" font-size="14" text-anchor="start">Faster with two</text>
+<path d="M408 663L432 663" stroke="#8b8e9b" stroke-width="7" fill="none"/>
+<text x="445" y="668" fill="#efeff0" font-size="14" text-anchor="start">Slower with two</text>
+<text x="940" y="668" fill="#b6b6bf" font-size="14" text-anchor="end">1× = break-even</text>
+</g></svg>

@@ -1,0 +1,11 @@
+include README.md requirements-study.txt LICENSE CONTRIBUTING.md
+recursive-include bench *.py
+recursive-include tests *.py
+recursive-include docs *.md
+recursive-include data README.md LICENSE tinyshakespeare.zlib
+recursive-include artifacts *.npz *.json *.ptx *.cu *.md
+recursive-include examples *.py
+recursive-include scripts *.py
+recursive-include results *.md *.json *.json.gz *.sha256 *.csv *.svg
+recursive-include formal *.lean *.toml lean-toolchain *.txt *.md
+recursive-include lab *.js *.cjs *.css *.html *.ttf *.txt *.md

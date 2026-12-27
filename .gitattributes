@@ -1,0 +1,12 @@
+*.py text eol=lf
+*.lean text eol=lf
+*.csv text eol=lf
+*.json text eol=lf
+*.json.gz binary
+*.npz binary
+*.ttf binary
+*.zlib binary
+artifacts/** linguist-generated=true
+results/** linguist-generated=true
+lab/data.js linguist-generated=true
+lab/fonts/** linguist-vendored=true
