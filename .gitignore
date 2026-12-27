@@ -1,0 +1,13 @@
+/.venv/
+/work/
+/build/
+/dist/
+/.stackplus-review/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+*.dylib
+*.so

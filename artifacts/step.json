@@ -1,0 +1,9 @@
+{
+  "before": "\n\n\ndef forward(self, parameter, previous, gradient, beta, lr):\n    mul = previous * beta;  previous = beta = None\n    add = mul + gradient;  mul = gradient = None\n    return add\n    ",
+  "after": "\n\n\ndef forward(self, parameter, previous, gradient, beta, lr, _carrier_message, _carrier_received):\n    mul_1 = _carrier_received * lr;  _carrier_received = lr = None\n    sub = parameter - mul_1;  parameter = mul_1 = None\n    return (sub, _carrier_message)\n    ",
+  "plan": {
+    "kind": "owner",
+    "stages": []
+  },
+  "reason": "every live consumer factors through trichotomy"
+}
