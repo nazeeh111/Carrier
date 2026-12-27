@@ -34,7 +34,7 @@ b \ \ge\ \left\lceil n\log_2(3N-2)\right\rceil
 \quad \text{or about }33.579315\text{ bits per coordinate.}
 $$
 
-This uses the [standard rectangle and rank methods](https://cs-people.bu.edu/mbun/courses/591_F19/notes/lec2.pdf). Adding the ranks over output colors is stronger here than restricting to the equality diagonal alone. The rank calculation is checked on small alphabets and tensor products in [the test suite](../tests/test_protocol.py). The general deduction above is a mathematical argument, not a machine-checked proof.
+This uses the [standard rectangle and rank methods](https://cs-people.bu.edu/mbun/courses/591_F19/notes/lec2.pdf). Adding the ranks over output colors is stronger here than restricting to the equality diagonal alone. The rank calculation is checked on small alphabets and tensor products in [the test suite](../tests/test_protocol.py). An independent [Lean proof](../formal/README.md) establishes the same bound for all dimensions using diagonal and adjacent-pair witnesses. It derives the rectangle property from private-bit transcripts and uses both local decoders.
 
 **Tight leaf count.** Reveal one side's vector and return the comparison answer. An interior value admits three answers and a boundary value two. The resulting number of leaves is exactly $(3N-2)^n$. For a vector $x$, let $q_x$ be the number of attainable answers. Give $x$ a prefix of length $\lceil\log_2((3N-2)^n/q_x)\rceil$. Kraft's inequality holds because the $q_x$ sum to $(3N-2)^n$. A fixed-length index among its $q_x$ answers costs $\lceil\log_2 q_x\rceil$ more bits. The sum is at most one bit above the block lower bound. This theoretical construction would require cumbersome block codes.
 

@@ -8,7 +8,7 @@ If one worker has +3 and the other has −2, a sign vote ties. Carrier returns +
 
 **Research prototype** · Two ranks · CPU tests and real transformer learning curves · Simulated links and accelerator costs · [PTX checked offline](artifacts/ptx) · GPU execution unverified
 
-[Theory](docs/theory.md) · [Compiler](docs/compiler.md) · [Research](docs/related-work.md) · [Benchmark design](docs/study.md) · [License](LICENSE)
+[Theory](docs/theory.md) · [Lean proof](formal/LowerBound.lean) · [Compiler](docs/compiler.md) · [Research](docs/related-work.md) · [Benchmark design](docs/study.md) · [License](LICENSE)
 
 ## Try the cancellation check
 
