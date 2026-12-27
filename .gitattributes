@@ -10,3 +10,6 @@ artifacts/** linguist-generated=true
 results/** linguist-generated=true
 lab/data.js linguist-generated=true
 lab/fonts/** linguist-vendored=true
+downloads/** linguist-generated=true
+*.whl binary
+*.tar.gz binary
