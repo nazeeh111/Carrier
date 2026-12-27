@@ -1,0 +1,59 @@
+{
+  "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "llvmlite": "0.50.0",
+  "llvm": [
+    22,
+    1,
+    0
+  ],
+  "target": "sm_80",
+  "ptx": "7.5",
+  "execution": "offline compilation only",
+  "modules": {
+    "owner.cu": {
+      "entries": [
+        "make_keys",
+        "verdict",
+        "answer"
+      ],
+      "source_sha256": "4852218334f6f9598138e48cf3d624e5196bd7f6221973fa8e22f3f2ca12fb3d",
+      "ptx_sha256": "2cfecc6814f4a2f9d5850d320816026aa19202d82c6c4dd850b1a0675ed80326"
+    },
+    "tree-1-1-1-1-1-1.cu": {
+      "entries": [
+        "make_keys",
+        "verdict",
+        "answer",
+        "pack0",
+        "decide0",
+        "pack1",
+        "decide1",
+        "pack2",
+        "decide2",
+        "pack3",
+        "decide3",
+        "pack4",
+        "decide4",
+        "pack5",
+        "decide5"
+      ],
+      "source_sha256": "81ab8df3913e1bf325dc6a1098aab8354e9bbba9649f2dcb9f7c602742266dad",
+      "ptx_sha256": "b3fcd1ee90ebde05b3a8a63dc2e93a09849cc9320d4ca00be6c9bbc1a38cb789"
+    },
+    "tree-1-2-2.cu": {
+      "entries": [
+        "make_keys",
+        "verdict",
+        "answer",
+        "pack0",
+        "decide0",
+        "pack1",
+        "decide1",
+        "pack2",
+        "decide2"
+      ],
+      "source_sha256": "55c7ec44887cc4daf40877fb59273c3f45487ad750a1d9ab952e2c30412e73c4",
+      "ptx_sha256": "8e61a2677951331465c0c111886350cb528bc7a2736e27a0a4bc6fa944c05e22"
+    }
+  }
+}

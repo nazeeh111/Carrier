@@ -6,7 +6,7 @@ Carrier traces a PyTorch optimizer step, finds what the other worker actually ne
 
 If one worker has +3 and the other has −2, a sign vote ties. Carrier returns +1. If the values are +2 and −2, it returns zero. If a later step needs the magnitude of the sum, the compiler keeps dense exchange.
 
-**Research prototype** · Two ranks · CPU tests and real transformer learning curves · Simulated links and accelerator costs · CUDA execution unverified
+**Research prototype** · Two ranks · CPU tests and real transformer learning curves · Simulated links and accelerator costs · [PTX checked offline](artifacts/ptx) · GPU execution unverified
 
 [Theory](docs/theory.md) · [Compiler](docs/compiler.md) · [Research](docs/related-work.md) · [Benchmark design](docs/study.md) · [License](LICENSE)
 
@@ -67,6 +67,7 @@ carrier explain
 carrier emit artifacts/tree-1-2-2.json > candidate.cu
 carrier schedule artifacts/profile.json --gbps 5 --latency-us 40
 python -m pytest -q
+python scripts/ptx_check.py
 ```
 
 Tests use a C++17 compiler to execute the generated kernel bodies on the CPU. [Compiler details](docs/compiler.md) cover GPU prerequisites, rank setup, checkpoints and limits. The [study protocol](docs/study.md) defines the forecast, controls, held-out text and simulated billing. The [data](data/README.md) are included for offline runs.
